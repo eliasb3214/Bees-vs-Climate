@@ -182,13 +182,11 @@ Stretch Features (Nice-to-have):
 Visualization Libraries:
 
 * Leaflet.js – for the interactive map (simple integration with GeoJSON province data).
-* D3.js – for data-driven DOM updates and slider animations.
 * Plotly.js – for responsive trend and scatter plots.
 
 Why these choices:
 
 * *Leaflet* is lightweight and perfect for interactive geographic visualization. And we already have assignemnt two as an example of it
-* *D3* offers flexibility for custom transitions and tooltip interactions.
 * *Plotly* simplifies time-series and scatter plotting with minimal setup.
 
 Alternatives considered:
@@ -196,5 +194,6 @@ Alternatives considered:
 * *Chart.js* – easier for static charts, but less adaptable for multi-view interactivity.
 * *Highcharts* – not fully open-source for public projects.
 * *Chloromaps* - less interactiviy options.
+* *D3* - too hands on. Allows for best control but requires too much work.
 
-Final choice: *Leaflet + D3 + Plotly* provides strong visualization capabilities, modularity, and open-source compatibility.
+Final choice: *Leaflet + Plotly* provides strong visualization capabilities, modularity, and open-source compatibility.
