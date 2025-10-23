@@ -1,3 +1,7 @@
+admin/
+published_content/
+resources/
+private_content/
 temp*
 *.pdf
 .lastcommit
@@ -8,3 +12,4 @@ markdown_tools/
 .ssh
 .bash_history
 deploy.zip
+node_modules/
