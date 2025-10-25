@@ -1,4 +1,4 @@
-import { MongoClient } from 'mongodb';
+import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 
 process.loadEnvFile();
@@ -16,7 +16,7 @@ class DB {
     }
     return instance;
   }
-  async connect(dbName, collName) {
+  async connect(dbName) {
     if (this.db){
       return;
     }
@@ -29,11 +29,11 @@ class DB {
     });
     await this.mongoClient.connect();
     this.db = this.mongoClient.db(dbName);
-    await this.mongoClient.db(dbName).command({ ping: 1 });
+    await this.db.command({ ping: 1 });
     console.log('Successfully connected to MongoDB database ' + dbName);
   }
   async close() {
-    await instance.mongoClient.close();
+    await this.mongoClient.close();
     this.db = null;
     this.collection = null;
   }
@@ -116,7 +116,7 @@ class DB {
       throw new Error('Filter required');
     }
     const result = await this.collection.findOneAndDelete(filter);
-    return result.deletedCount;
+    return result.value;
   }
   async deleteMany(filter) {
     this.checkCollection();
