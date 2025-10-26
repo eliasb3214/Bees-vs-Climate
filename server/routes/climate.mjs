@@ -20,7 +20,7 @@ climate.get('/', async (req, res) => {
     let projection = { _id: 0, province: 1 };
     if (metric) {
       const fields = metric.split(',').map(s => s.trim());
-      const sample = await db.findOne({}, { projection: { _id: 0 } });
+      const sample = await db.findOne({}, { projection: { _id: 0, province: 0 } });
       const keys = sample ? Object.keys(sample) : [];
       for (const field of fields) {
         if (!keys.includes(field)) {
