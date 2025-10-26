@@ -1,7 +1,23 @@
 #!/usr/bin/env node
-import app from '../app.mjs'
-const port = process.env.PORT || 3000;
+import app from '../app.mjs';
+import process from 'node:process';
+import app from '../app.mjs';
+import { db } from '../db/db.js';
 
-const server = app.listen(port, () => {
-  console.log(`Server listening on port ${port}!`);
-});
+const PORT = process.env.PORT || 3000;
+
+async function start() {
+  try {
+    await db.connect(process.env.DB_NAME || 'testDatabase');
+    console.log('DB connected');
+
+    app.listen(PORT, () => {
+      console.log(`Server listening on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error('Startup failed:', err);
+    process.exit(1);
+  }
+}
+
+start();
