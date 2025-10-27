@@ -16,7 +16,7 @@ bees.get('/', async (req, res) => {
     const filter = {};
 
     if (year) {
-      if (Number.isNan(parseInt(year))) {
+      if (Number.isNaN(parseInt(year))) {
         return res.status(400).json({ error: 'year must be a number' });
       }
       filter.year = year;
