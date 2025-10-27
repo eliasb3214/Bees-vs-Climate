@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 import app from '../app.mjs';
 import process from 'node:process';
-import app from '../app.mjs';
 import { db } from '../db/db.js';
-
 const PORT = process.env.PORT || 3000;
 
 async function start() {
