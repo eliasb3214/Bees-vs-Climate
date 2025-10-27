@@ -4,9 +4,9 @@
 
 Datasets:
 
-* [Climate Normals (1981–2010) – Environment and Climate Change Canada](https://dd.weather.gc.ca/today/climate/observations/normals/csv/1981-2010/)
+* [Climate Normals (1991–2020) – Environment and Climate Change Canada](https://dd.weather.gc.ca/today/climate/observations/normals/csv/1991-2020/)
   *Summary:*
-  This dataset contains 30-year “climate normal” summaries (1981–2010) for weather stations across Canada. Each CSV represents a station and includes monthly and annual averages for dozens of climate variables — including daily temperatures, precipitation, snowfall, degree days, and frequency of extreme events.
+  This dataset contains 30-year “climate normal” summaries (1991–2210) for weather stations across Canada. Each CSV represents a station and includes monthly and annual averages for dozens of climate variables — including daily temperatures, precipitation, snowfall, degree days, and frequency of extreme events.
 
   Example variables:
 
@@ -16,20 +16,19 @@ Datasets:
   * *Degree Days Above 10°C* (indicator of heat accumulation for biological activity)
   * *Days with Precipitation ≥ 5 mm*
 
-  These data will be aggregated from station level to province-level climate summaries (mean annual temperature, total precipitation, degree days) for easier comparison with bee population data.
+  These data will be aggregated from station level to province-level climate summaries (mean annual temperature, total precipitation, degree days) for easier comparison with bee colony yield data.
 
-* [Bee Population and Pollination Data – Statistics Canada](https://open.canada.ca/data/en/dataset/2d105c16-db35-47fd-a6e8-5c303cc64a5c)
+* [Table 32-10-0353-01  Production and value of honey – Statistics Canada](https://doi.org/10.25318/3210035301-eng)
   *Summary:*
-  Annual estimates of honeybee and other pollinating bee populations across Canadian subdivisions (e.g., *Shelburne, Nova Scotia [CCS120101006]*). Each row reports a bee type, measurement type, year, and value.
-
+  Annual data on Canada's honey industry, including statistics on honey production, number of beekeepers and number of colonies, covering from 1924 to 2024. It's separated by province. To summarize, each row reports a year, a geolocation/province, what it estimates (colonies or production of honey), the measurement type, and value.
   Example row:
 
   ```
-  Year | Location | GeoCode | Bee Type | Unit | Value
-  2021 | Shelburne, Nova Scotia | CCS120101006 | Honeybees, live colonies | Number | 223
+  REF_DATE | GEO | DGUID | Estimates | UOM_ID | SCALAR_FACTOR | SCALAR_ID | VECTOR | COORDINATE | VALUE | STATUS | SYMBOL | TERMINNNATED | DECIMALS
+  1924 | Quebec | 2016A000224 | Beekeepers | Number | 223 | units | 0 | v47853 | 5.1 | 7400 | | | | 0
   ```
 
-  Data will be grouped by province and year (summing colony counts) and matched to climate metrics for the same regions to explore how weather patterns correlate with bee abundance.
+  We will mainly look at the rowswith data on average yield/colony per province and year.
 
 ---
 
@@ -39,22 +38,20 @@ We will create a small REST API that serves aggregated bee and climate data for 
 
 Endpoints:
 
-1. GET `/api/bee-population`
+1. GET `/api/bee`
 
-   * Description: Returns total bee population per province and year.
+   * Description: Returns average bee yield per colony, province and year.
    * Query Parameters:
 
      * `year` *(optional)* – Filter by year (e.g. `?year=2021`)
      * `province` *(optional)* – Filter by province name
-     * `bee_type` *(optional)* – Choose “Honeybees” or “Other pollinating bees”
    * Response:
 
      ```json
      {
-       "year": 2021,
+       "year": 2020,
        "province": "Nova Scotia",
-       "bee_type": "Honeybees",
-       "colonies": 13250
+       "yield": 64
      }
      ```
 
@@ -78,15 +75,14 @@ Endpoints:
 
 3. GET `/api/combined-trends`
 
-   * Description: Returns bee population and corresponding climate metrics in one record for easier visualization of correlations.
+   * Description: Returns bee yield/colony and corresponding climate metrics in one record for easier visualization of correlations.
    * Response:
 
      ```json
      {
        "province": "Nova Scotia",
-       "year": 2021,
-       "bee_type": "Honeybees",
-       "colonies": 13250,
+       "year": 2020,
+       "yield": 64,
        "mean_temp": 6.1,
        "precip_mm": 1250.3,
        "degree_days_above_10": 708
@@ -99,34 +95,32 @@ Endpoints:
 
 1. Interactive Map (Main View)
 
-   * A choropleth map of Canada showing total bee colonies per province.
+   * A choropleth map of Canada showing average honey yield/colony per province.
 
-   * Year slider animates population changes from early 2000s to present.
+   * Year slider animates yield changes from 1991 to 2020.
 
    * Hover tooltip displays:
 
      * Province name
-     * Bee type
-     * Colony count
-     * Average temperature & precipitation
-
-   * Toggle switch for “Honeybees” vs. “Other Pollinating Bees.”
+     * Yield/Colony
+     * Average temperature
+     * Average precipitation
 
    * Click on a province to be redirected to the trend graph of that specific province.
 
 2. Trend Graph (Province Detail View)
    
    * Dropdown to select province.
-   * Displays bee colony counts over time for the selected province.
+   * Displays bee yield/colony over time for the selected province.
    * Optional overlay line for mean temperature or precipitation to highlight relationships.
 
 3. Climate vs Bee Correlation Plot (Secondary View)
 
-   * Scatterplot showing correlation between bee colony counts and a climate metric (e.g., mean temperature or degree days).
+   * Scatterplot showing correlation between bee yield/colony and a climate metric (e.g., mean temperature or degree days).
    * Allows quick visual check: do warmer provinces have fewer or more bees?
 
 Narrative goal:
-We want to help users visualize how climate patterns (temperature, rainfall, growing season length) might influence bee population stability across Canada. The story connects pollinator health to climate change, illustrating regional and temporal patterns.
+We want to help users visualize how climate patterns (temperature, rainfall, growing season length) might influence honey production across Canada. The story connects pollinator health to climate change, illustrating regional and temporal patterns.
 
 ---
 
@@ -136,11 +130,11 @@ We want to help users visualize how climate patterns (temperature, rainfall, gro
 
 * Title and project subtitle: *“Bee Climate Hindsight: Tracking Pollinators in a Warming Canada.”*
 * Interactive Canada map with year slider.
-* Hover tooltip showing bee population and climate summary.
+* Hover tooltip showing bee honey yield and climate summary.
 
 ### Below the Fold
 
-* Time-series graph (bee population + climate variable).
+* Time-series graph (bee yield/colony + climate variable).
 * Correlation scatter plot.
 * Text block summarizing insights and citing data sources.
 
@@ -150,9 +144,8 @@ We want to help users visualize how climate patterns (temperature, rainfall, gro
 
 Users can:
 
-* Move the year slider to see bee population change over time.
+* Move the year slider to see bee yield/colony changes over time.
 * Hover on provinces for detailed information.
-* Toggle bee type (Honeybees vs Other).
 * Click on a province to see it's trend graph.
 * Select a province from the trend graph.
 * Select climate variable (temperature or precipitation) for overlay comparisons.
@@ -164,8 +157,8 @@ Users can:
 Core Features (Must-have):
 
 * Interactive choropleth map by province.
-* Year slider and bee type toggle.  
-* Tooltips showing population + climate summary.
+* Year slider  
+* Tooltips showing honey yield + climate summary.
 * API endpoints serving aggregated bee and climate data.
 
 Stretch Features (Nice-to-have):
@@ -174,6 +167,7 @@ Stretch Features (Nice-to-have):
 * Animation controls.
 * Data download/export option.
 * Climate variable selector (temperature vs precipitation vs degree days).
+* Max and Min temperature on api endpoint and visualizations
 
 ---
 
