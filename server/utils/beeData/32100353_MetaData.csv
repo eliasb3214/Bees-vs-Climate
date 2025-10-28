@@ -1,0 +1,56 @@
+﻿"Cube Title","Product Id","CANSIM Id",URL,"Cube Notes","Archive Status",Frequency,"Start Reference Period","End Reference Period","Total number of dimensions"
+"Production and value of honey","32100353","001-0007","https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035301",,"CURRENT - a cube available to the public and that is current","Annual","1924-01-01","2024-01-01","2",
+
+"Dimension ID","Dimension name","Dimension Notes","Dimension Definitions"
+"1","Geography",1,""
+"2","Estimates",,""
+
+"Dimension ID","Member Name","Classification Code","Member ID","Parent Member ID",Terminated,"Member Notes","Member Definitions"
+"1","Prince Edward Island","[11]","2","1","",,
+"1","Nova Scotia","[12]","3","1","",,
+"1","New Brunswick","[13]","4","1","",,
+"1","Quebec","[24]","5","1","",,
+"1","Ontario","[35]","6","1","",,
+"1","Manitoba","[46]","7","1","",,
+"1","Saskatchewan","[47]","8","1","",,
+"1","Alberta","[48]","9","1","",,
+"1","British Columbia","[59]","10","1","",,
+"1","Canada","[11124]","1","","",2,
+"2","Beekeepers","","1","","",3,
+"2","Colonies","","2","","",3,
+"2","Average yield per colony","","3","","t",,
+"2","Production of natural honey, total","[16133111]","4","","",4,
+"2","Value of natural honey, total","[16133111]","5","","",5,
+"2","Value of natural honey and wax","","6","","t",,
+
+Symbol Legend
+Description,Symbol
+"not available for a specific reference period","..",
+"less than the limit of detection","<LOD",
+"value rounded to 0 (zero) where there is a meaningful distinction between true zero and the value that was rounded","0s",
+"data quality: excellent","A",
+"data quality: very good","B",
+"data quality: good","C",
+"data quality: acceptable","D",
+"use with caution","E",
+"too unreliable to be published","F",
+"not applicable","...",
+"preliminary","p",
+"revised","r",
+"suppressed to meet the confidentiality requirements of the Statistics Act","x",
+"terminated","t",
+
+"Survey Code","Survey Name"
+"3419","Honey Production, Value and Colonies"
+
+"Subject Code","Subject Name"
+"32","Agriculture and food"
+
+"Note ID",Note
+1,"Figures are compiled by Statistics Canada from provincial data, except for New Brunswick and Prince Edward Island where data are collected through a Statistics Canada mail survey."
+2,"Does not include Newfoundland and Labrador."
+3,"Beekeeper and colony numbers may include pollinators that may not extract honey."
+4,"Production excludes inventory."
+5,"Value excludes inventory sales except for in Quebec."
+
+"Correction ID","Correction Date","Correction Note"
