@@ -1,7 +1,8 @@
 {
-<<<<<<< HEAD
-=======
   "type": "module",
+<<<<<<< HEAD
+>>>>>>> 849ade5 (add changes to run the server)
+=======
 >>>>>>> 849ade5 (add changes to run the server)
   "name": "server",
   "version": "1.0.0",
