@@ -1,8 +1,5 @@
 {
-<<<<<<< HEAD
-=======
   "type": "module",
->>>>>>> c6ffdb148feb2e7f32537d5789a6e983a641a8bf
   "name": "server",
   "version": "1.0.0",
   "main": "index.js",
