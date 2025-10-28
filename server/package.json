@@ -1,9 +1,13 @@
 {
+<<<<<<< HEAD
+=======
+  "type": "module",
+>>>>>>> 849ade5 (add changes to run the server)
   "name": "server",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "mocha --timeout 10000"
+    "test": "mocha --timeout 10000", 
   },
   "type": "module",
   "keywords": [],
