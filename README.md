@@ -4,9 +4,8 @@ Team: David, Dmytro and Elias
 ## Description
 Web project that visualizes relationships between bee populations and Canadian climate change patterns.  
 Uses open datasets from:
-- Bee interaction data: https://github.com/Big-Bee-Network/global-bee-interaction-data  
-- Canadian pollinator dataset: https://open.canada.ca/data/en/dataset/2d105c16-db35-47fd-a6e8-5c303cc64a5c  
-- Climate normals (1981–2010): https://dd.weather.gc.ca/today/climate/observations/normals/csv/1981-2010/
+- [Table 32-10-0353-01  Production and value of honey – Statistics Canada](https://doi.org/10.25318/3210035301-eng)
+- [Climate Normals (1991–2020) – Environment and Climate Change Canada](https://climate.weather.gc.ca/climate_normals/index_e.html)
 
 ## Requirements
 - Must use at least two REST API endpoints. 
