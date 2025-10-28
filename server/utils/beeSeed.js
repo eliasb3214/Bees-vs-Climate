@@ -8,7 +8,7 @@ export async function parseCSV(filePath) {
 
     const headers = lines[0].split(",");
     const records = [];
-    let colonyCount;
+    let colonies = {};
 
     for (let i = 1; i < lines.length; i++) {
         const cols = parseCSVLine(lines[i]);
@@ -17,16 +17,18 @@ export async function parseCSV(filePath) {
         const row = Object.fromEntries(
         headers.map((h, j) => [h, cols[j]?.trim()])
         );
+        // should be the same for colony and total honey fields
+        const key = `${row["GEO"]}-${row["REF_DATE"]}`;
 
         if (row["Estimates"] === "Colonies") {
-            colonyCount = row["VALUE"]
+            colonies[key] = Number(row["VALUE"]);
         }
         if (row["Estimates"] === "Production of natural honey, total [16133111]"){
             records.push({
                 province: row["GEO"],
                 year: row["REF_DATE"],
-                yield: Number(row["VALUE"])*1000,
-                colonyCount: Number(colonyCount)
+                production: Number(row["VALUE"])*1000,
+                colonyCount: colonies[key] ? colonies[key] : null
             });
         }
     }
