@@ -10,6 +10,11 @@ bees.use(async (req, res, next) => {
 
 bees.get('/', async (req, res) => {
   try {
+    const allowed = ['year', 'province', 'bee_type'];
+    const invalid = Object.keys(req.query).filter(query => !allowed.includes(query));
+    if (invalid.length > 0) {
+      return res.status(400).json({ error: 'Invalid query parameter(s)' });
+    }
     const year = req.query.year;
     const province = req.query.province;
     const bee_type = req.query.bee_type;

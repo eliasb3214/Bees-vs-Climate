@@ -10,6 +10,12 @@ climate.use(async (req, res, next) => {
 
 climate.get('/', async (req, res) => {
   try {
+    const allowed = ['province', 'metric'];
+    const invalid = Object.keys(req.query).filter(query => !allowed.includes(query));
+    if (invalid.length > 0) {
+      return res.status(400).json({ error: 'Invalid query parameter(s)' });
+    }
+
     const province = req.query.province;
     const metric = req.query.metric;
     const filter = {};
@@ -17,7 +23,7 @@ climate.get('/', async (req, res) => {
     if (province) {
       filter.province = province;
     }
-    let projection = { _id: 0, province: 1 };
+    let projection = { _id: 0 };
     if (metric) {
       const fields = metric.split(',').map(s => s.trim());
       const sample = await db.findOne({}, { projection: { _id: 0, province: 0 } });
