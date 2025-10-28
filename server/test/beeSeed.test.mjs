@@ -6,9 +6,8 @@ import os from 'node:os';
 import { parseCSV } from '../utils/beeSeed.js';
 chai.use(chaiAsPromised);
 const expect = chai.expect;
-
+let tmpDir = '';
 describe('parseCSV using temp files', () => {
-  let tmpDir;
 
   beforeEach(async () => {
     tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'bees-'));
@@ -31,7 +30,7 @@ describe('parseCSV using temp files', () => {
       '2021,  Quebec  , Colonies ,  2000  ',
       '2021,Quebec,"Production of natural honey, total [16133111]",7'
     ];
-    const filePath = await writeCSV("ok.csv", csv);
+    const filePath = await writeCSV('ok.csv', csv);
     const out = await parseCSV(filePath);
     expect(out).to.deep.equal([
       { province: 'Quebec', year: '2020', production: 5600, colonyCount: 1234 },
