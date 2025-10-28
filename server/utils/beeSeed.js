@@ -1,6 +1,6 @@
 import { readFile } from "fs/promises";
 import { fileURLToPath } from "url";
-import { db } from "../db/db.js"
+import { db } from "../db/db.js";
 
 export async function parseCSV(filePath) {
     const data = await readFile(filePath, "utf-8");
