@@ -62,9 +62,23 @@ function parseCSVLine(line) {
     return result;
 }
 
+async function PopulateDB(db, data, db_name, collection) {
+    try {
+        await db.connect(db_name);
+        await db.setCollection(collection);
+        await db.insertOne(data);
+    } catch (err) {
+        console.error(err);
+    }finally {
+        await db.close();
+     }
+}
+
+
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
     const filePath = "server/utils/beeData/32100353.csv";
+    const db = new DB();
     parseCSV(filePath).then((results) => {
-        console.table(results);
+        PopulateDB(results, db, "bees", "bees");
     });
 }
