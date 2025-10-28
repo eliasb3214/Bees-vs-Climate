@@ -66,6 +66,8 @@ function parseCSVLine(line) {
 async function PopulateDB(db, data, db_name, collection) {
     try {
         await db.connect(db_name);
+        await db.dropCollection(collection).catch(() => {}); // ignore if it doesn't exist
+        await db.createCollection(collection);
         await db.setCollection(collection);
         await db.insertMany(data);
     } catch (err) {
