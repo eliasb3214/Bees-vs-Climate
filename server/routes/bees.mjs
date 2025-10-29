@@ -34,18 +34,31 @@ bees.get('/', async (req, res) => {
       filter.year = yearNumber;
     }
     if (province) {
-      // have yet to fill out allowedProvinces list
-      // const allowedProvinces = ['Ontario', 'Quebec', 'Alberta'];
+      const allowedProvinces = [
+        'Canada',
+        'Ontario',
+        'Quebec', 
+        'Alberta', 
+        'British Columbia', 
+        'Manitoba', 
+        'Saskatchewan', 
+        'Nova Scotia', 
+        'New Brunswick', 
+        'Newfoundland and Labrador', 
+        'Prince Edward Island'
+      ];
 
-      // if (province && !allowedProvinces.includes(province)) {
-      //   return res.status(400).json({
-      //     error: `Invalid province. Allowed: ${allowedProvinces.join(', ')}` }
-      //   );
-      // }
+      if (province && !allowedProvinces.includes(province)) {
+        return res.status(400).json({
+          error: `Invalid province. Allowed: ${allowedProvinces.join(', ')}` }
+        );
+      }
       filter.province = province;
     }
     const data = await db.find(filter, { projection: { _id: 0 } });
-    res.json(data);
+    // Removing the id of the object in the response
+    const sanitized = data.map(({ _id, ...rest }) => rest); // eslint-disable-line no-unused-vars
+    res.json(sanitized);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch bees data', details: err.message });
   }
