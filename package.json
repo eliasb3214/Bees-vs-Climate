@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "cd server && node bin/www",
+    "start": "node server/bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install"
   },
   "repository": {
@@ -17,12 +17,8 @@
   "bugs": {
     "url": "https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias/issues"
   },
-<<<<<<< HEAD
   "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias#readme",
   "dependencies": {
     "mongodb": "^6.20.0"
   }
-=======
-  "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias#readme"
->>>>>>> 81557a9 (Add project structure)
 }

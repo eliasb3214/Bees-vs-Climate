@@ -16,3 +16,15 @@ Uses open datasets from:
 - The project is accompanied by a report of server-side and client-side web performance
 - Attribution must be provided for all data sources and libraries used.
 
+## Setup
+For this project to work you need to make a .env in the root with:
+ATLAS_URI variable with mongodb atlas connection string
+DB_NAME variable with the name of your database in your cluster
+(The collection names are hardcoded)
+Then you need to run npm start
+(This will start the server, which currently does not serve react yet)
+You can do api requests from your browser to the routes:
+- /api/bees
+-       (optional) province="Province Name"
+-       (optional) year=2000
+

@@ -5,7 +5,7 @@ import { climate } from './routes/climate.mjs';
 const app = express();
 app.use(express.json());
 app.use(express.static('../client/dist'));
-app.use('/api/bee-population', bees);
+app.use('/api/bees', bees);
 app.use('/api/climate-summary', climate);
 
 app.use((req, res) => {
