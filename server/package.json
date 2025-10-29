@@ -1,8 +1,4 @@
 {
-<<<<<<< HEAD
-=======
-  "type": "module",
->>>>>>> 849ade5 (add changes to run the server)
   "name": "server",
   "version": "1.0.0",
   "main": "index.js",
