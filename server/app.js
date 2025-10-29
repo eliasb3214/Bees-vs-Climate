@@ -1,6 +1,6 @@
 import express from 'express';
 import { bees } from './routes/bees.mjs';
-import { climate } from './routes/climate.mjs';
+import { climate } from './routes/climate.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 

@@ -1,9 +1,12 @@
 {
+<<<<<<< HEAD
   "type": "module",
 <<<<<<< HEAD
 >>>>>>> 849ade5 (add changes to run the server)
 =======
 >>>>>>> 849ade5 (add changes to run the server)
+=======
+>>>>>>> 05d4a43 (fix naming of app.mjs to .js)
   "name": "server",
   "version": "1.0.0",
   "main": "index.js",
