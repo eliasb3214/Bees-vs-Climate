@@ -142,7 +142,7 @@ async function PopulateDB(){
     await db.insertOne(data);
   } catch (err) {
     console.error(err);
-  }finally {
+  } finally {
     await db.close();
   }
 }
