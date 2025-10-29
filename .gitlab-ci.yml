@@ -64,5 +64,6 @@ build-frontend:
 test-server:
   stage: test 
   script:
-    - cd server && npm run test
+    - cd server && touch .env
+    - npm run test
   allow_failure: false
