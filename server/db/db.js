@@ -146,5 +146,3 @@ async function PopulateDB(){
     await db.close();
   }
 }
-
-PopulateDB();
