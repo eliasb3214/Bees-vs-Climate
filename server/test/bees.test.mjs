@@ -1,0 +1,41 @@
+import { expect } from 'chai';
+import request from 'supertest';
+import sinon from 'sinon';
+import express from 'express';
+import { describe, afterEach, it, beforeEach } from 'mocha';
+
+import { bees } from '../routes/bees.mjs';
+import { db } from '../db/db.js';
+
+const app = express();
+app.use('/', bees);
+
+describe('Bees route validation tests', () => {
+  afterEach(() => sinon.restore());
+  beforeEach(() => {
+    sinon.stub(db, 'setCollection').resolves(); 
+  });
+
+  it('should filter by province', async () => {
+    const findStub = sinon.stub(db, 'find').resolves([{
+      '_id': {
+        '$oid': '690182abc33f86f0b37d0c90'
+      },
+      'province': 'Quebec',
+      'year': 1924,
+      'production': 4352000,
+      'colonyCount': 89830
+    }]);
+    const res = await request(app).get('/').query({ province: 'Quebec' });
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    expect(findStub.calledWith({ province: 'Quebec' })).to.be.true;
+    expect(res.body).to.deep.equal([{
+      province: 'Quebec',
+      year: 1924,
+      production: 4352000,
+      colonyCount: 89830
+    }]);
+  });
+
+});
