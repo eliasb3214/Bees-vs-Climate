@@ -27,9 +27,21 @@ bees.get('/', async (req, res) => {
       if (Number.isNaN(parseInt(year))) {
         return res.status(400).json({ error: 'year must be a number' });
       }
-      filter.year = parseInt(year);
+      const yearNumber = parseInt(year);
+      if (year && (yearNumber < 1924 || yearNumber > 2024)) {
+        return res.status(400).json({ error: 'Year must be an integer between 1924 and 2024' });
+      }
+      filter.year = yearNumber;
     }
     if (province) {
+      // have yet to fill out allowedProvinces list
+      // const allowedProvinces = ['Ontario', 'Quebec', 'Alberta'];
+
+      // if (province && !allowedProvinces.includes(province)) {
+      //   return res.status(400).json({
+      //     error: `Invalid province. Allowed: ${allowedProvinces.join(', ')}` }
+      //   );
+      // }
       filter.province = province;
     }
     const data = await db.find(filter, { projection: { _id: 0 } });
