@@ -28,7 +28,11 @@ default:
     # npm stores cache data in .npm
     paths:
       - server/.npm/
+<<<<<<< HEAD
       - client/.npm
+=======
+      - metro-client/.npm
+>>>>>>> 7e60fdb007dec738c9190ec3b147b9dfb322bb9b
   # run this before every job; will check the cache first
   before_script:
    - cd server && npm ci --cache .npm --prefer-offline && cd ../client && npm ci --cache .npm --prefer-offline && cd ..
