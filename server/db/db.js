@@ -1,5 +1,7 @@
+
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
+import { seedClimateData } from '../utils/seed.js';
 
 process.loadEnvFile();
 const dbUrl = process.env.ATLAS_URI;
@@ -100,8 +102,7 @@ class DB {
       throw new Error('Filter required');
     }
     const result = await this.collection.findOneAndUpdate(
-      filter, 
-      { $set: update }, 
+      filter, { $set: update },
       { returnDocument: 'after' }
     );
     return result.value;
@@ -129,6 +130,20 @@ class DB {
     }
     const result = await this.collection.deleteMany(filter);
     return result.deletedCount;
+  }
+}
+
+async function PopulateDB(){
+  const data = await seedClimateData();
+  const db = new DB();
+  try {
+    await db.connect('climateData');
+    await db.setCollection('climate');
+    await db.insertOne(data);
+  } catch (err) {
+    console.error(err);
+  }finally {
+    await db.close();
   }
 }
 

@@ -1,6 +1,6 @@
+
 import * as fs from 'fs/promises';
 import { extname } from 'path';
-
 
 async function getAllCSV(folder){
   const files = await fs.readdir(folder);
