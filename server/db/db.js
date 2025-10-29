@@ -99,7 +99,11 @@ class DB {
     if (!filter) {
       throw new Error('Filter required');
     }
-    const result = await this.collection.findOneAndUpdate(filter, { $set: update }, { returnDocument: "after" });
+    const result = await this.collection.findOneAndUpdate(
+      filter, 
+      { $set: update }, 
+      { returnDocument: 'after' }
+    );
     return result.value;
   }
   async updateMany(filter, update) {
