@@ -32,7 +32,7 @@ class DB {
     await this.mongoClient.connect();
     this.db = this.mongoClient.db(dbName);
     await this.db.command({ ping: 1 });
-    console.log('Successfully connected to MongoDB database ' + dbName);
+    //console.log('Successfully connected to MongoDB database ' + dbName);
   }
   async close() {
     await this.mongoClient.close();
@@ -133,6 +133,7 @@ class DB {
   }
 }
 
+// eslint-disable-next-line no-unused-vars
 async function PopulateDB(){
   const data = await seedClimateData();
   const db = new DB();

@@ -28,11 +28,13 @@ default:
     # npm stores cache data in .npm
     paths:
       - server/.npm/
-<<<<<<< HEAD
       - client/.npm
+<<<<<<< HEAD
 =======
       - metro-client/.npm
 >>>>>>> 7e60fdb (add gitlabci.yml)
+=======
+>>>>>>> 493cb30 (link everything)
   # run this before every job; will check the cache first
   before_script:
    - cd server && npm ci --cache .npm --prefer-offline && cd ../client && npm ci --cache .npm --prefer-offline && cd ..
