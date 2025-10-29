@@ -4,8 +4,8 @@ import sinon from 'sinon';
 import express from 'express';
 import { describe, afterEach, it, beforeEach } from 'mocha';
 
-import { climate } from '../climate.mjs';
-import { db } from '../../db/db.js';
+import { climate } from '../routes/climate.mjs';
+import { db } from '../db/db.js';
 
 const app = express();
 app.use('/', climate);
