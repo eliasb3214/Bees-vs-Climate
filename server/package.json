@@ -1,19 +1,11 @@
 {
-<<<<<<< HEAD
   "type": "module",
-<<<<<<< HEAD
->>>>>>> 849ade5 (add changes to run the server)
-=======
->>>>>>> 849ade5 (add changes to run the server)
-=======
->>>>>>> 05d4a43 (fix naming of app.mjs to .js)
   "name": "server",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
     "test": "mocha --timeout 10000"
   },
-  "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -22,7 +14,6 @@
     "@eslint/js": "^9.38.0",
     "@stylistic/eslint-plugin": "^5.5.0",
     "chai": "^6.2.0",
-    "chai-as-promised": "^8.0.2",
     "eslint": "^9.38.0",
     "globals": "^16.4.0",
     "mocha": "^11.7.4",
