@@ -5,7 +5,7 @@ function App() {
   const [data, setData] = useState(null)
 
   useEffect(() => {
-    fetch('http://localhost:5001/api/climate-summary')
+    fetch('/api/bee-population')
       .then(res => res.json())
       .then(json => setData(json))
       .catch(err => console.error(err))
