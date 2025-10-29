@@ -33,8 +33,8 @@ describe('parseCSV using temp files', () => {
     const filePath = await writeCSV('ok.csv', csv);
     const out = await parseCSV(filePath);
     expect(out).to.deep.equal([
-      { province: 'Quebec', year: '2020', production: 5600, colonyCount: 1234 },
-      { province: 'Quebec', year: '2021', production: 7000, colonyCount: 2000 }
+      { province: 'Quebec', year: 2020, production: 5600, colonyCount: 1234 },
+      { province: 'Quebec', year: 2021, production: 7000, colonyCount: 2000 }
     ]);
   });
 
@@ -47,7 +47,7 @@ describe('parseCSV using temp files', () => {
     const out = await parseCSV(filePath);
 
     expect(out).to.deep.equal([
-      { province: 'Ontario', year: '2019', production: 3200, colonyCount: null }
+      { province: 'Ontario', year: 2019, production: 3200, colonyCount: null }
     ]);
   });
 
