@@ -10,7 +10,7 @@ export async function parseCSV(filePath) {
 
   const headers = lines[0].split(',');
   const records = [];
-  let colonies = {};
+  const colonies = {};
 
   for (let i = 1; i < lines.length; i++) {
     const cols = parseCSVLine(lines[i]);

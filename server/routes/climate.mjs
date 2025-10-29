@@ -23,7 +23,7 @@ climate.get('/', async (req, res) => {
     if (province) {
       filter.province = province;
     }
-    let projection = { _id: 0 };
+    const projection = { _id: 0 };
     if (metric) {
       const fields = metric.split(',').map(s => s.trim());
       const sample = await db.findOne({}, { projection: { _id: 0, province: 0 } });
