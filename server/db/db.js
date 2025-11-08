@@ -96,6 +96,17 @@ class DB {
     const result = await this.collection.insertMany(list);
     return result.insertedCount;
   }
+  async insertBigMany(list) {
+    this.checkCollection();
+    if (!list) {
+      throw new Error('List required');
+    }
+    for (const data of list) {
+      // eslint-disable-next-line no-await-in-loop
+      await this.collection.insertOne(data);
+    }
+    return 2;
+  }
   async findOneAndUpdate(filter, update) {
     this.checkCollection();
     if (!filter) {
@@ -139,13 +150,13 @@ async function PopulateDB(){
   const db = new DB();
   try {
     await db.connect('climateData');
-    await db.setCollection('climate');
-    await db.insertOne(data);
+    await db.createCollection('climateData').catch(() => {});
+    await db.setCollection('climateData');
+    await db.insertBigMany(data);
   } catch (err) {
     console.error(err);
   } finally {
     await db.close();
   }
 }
-
 export const db = new DB();

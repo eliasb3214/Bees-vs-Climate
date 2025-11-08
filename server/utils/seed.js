@@ -38,14 +38,14 @@ async function parseMetaData(data){
 }
 
 export async function seedClimateData(){
-  const data = {};
+  let data = {};
   const files = await getAllCSV('./utils/climateData/');
   for (const file of files){
     // eslint-disable-next-line no-await-in-loop
     const raw = await fs.readFile('./utils/climateData/' + file, 'latin1');
     const allLines = raw.split(/\r?\n/);
 
-    const dataStartIndex = allLines.findIndex(l => l.includes(',Normal,')); 
+    const dataStartIndex = allLines.findIndex(l => l.includes(',"NORMALS_ELEMENT",')); 
     if (dataStartIndex === -1) continue;
   
     for (let i = dataStartIndex; i < allLines.length; i++) {
@@ -56,6 +56,7 @@ export async function seedClimateData(){
       if (parts.length < 10) continue;
 
       const location = parts[0];
+      const province = parts[1];
       const elementGroup = parts[3];
       const normalsElement = parts[4];
 
@@ -76,7 +77,14 @@ export async function seedClimateData(){
         data[location][elementGroup] = {};
       }
       data[location][elementGroup][normalsElement] = values;
+      data[location]['province'] = province;
     }
   }
-  return data;
+  data = await parseMetaData(data);
+  const docs = Object.entries(data).map(([location, value]) => ({
+    location,
+    ...value
+  }));
+  return docs;
 }
+seedClimateData();
