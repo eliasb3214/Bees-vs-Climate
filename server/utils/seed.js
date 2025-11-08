@@ -16,6 +16,27 @@ function parseLine(line) {
   return line.split(',').map(x => x.replace(/^"|"$/g, '').trim());
 }
 
+async function parseMetaData(data){
+  const raw = await fs.readFile(
+    './utils/climateData/1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv', 'utf8'
+  );
+  const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+  const headers = parseLine(allLines[0]);
+  const usedStations = [];
+  for(let i = 1; i < allLines.length; i++){
+    const line = allLines[i].trim();
+    if (!line) continue;
+    const parts = parseLine(line);
+    if(usedStations.includes(parts[0])){
+      continue;
+    }
+    data[parts[0]][headers[7]] = parts[7];
+    data[parts[0]][headers[8]] = parts[8];
+    usedStations.push(parts[0]);
+  }
+  return data;
+}
+
 export async function seedClimateData(){
   const data = {};
   const files = await getAllCSV('./utils/climateData/');
