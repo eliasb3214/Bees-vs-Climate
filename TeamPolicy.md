@@ -1,9 +1,9 @@
 **Roles**
 Monitor -> Dmytro
 
-Coordinator -> Elias
+Checker -> Elias
 
-Checker -> David
+Coordinator -> David
 
 **Meetings**
 - In class meetings with the teacher on mondays
