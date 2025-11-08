@@ -6,17 +6,13 @@ chai.use(chaiAsPromised);
 const expect = chai.expect;
 
 describe('seedClimateData using temp files', () => {
-  it('loads all CSV files and returns a map keyed by station id', async () => {
+  it('loads all CSV files and returns an array of stations with geo info', async () => {
     const data = await seedClimateData();
-    expect(data).to.be.an('object');
-    const ids = Object.keys(data);
-    expect(ids.length).to.be.greaterThan(0);
+    expect(data).to.be.an('array');
+    expect(data.length).to.be.greaterThan(0);
 
-    const id = ids[0];
-    const station = data[id];
-  
+    const station = data[0];
     expect(station).to.be.an('object');
-    expect(station).to.include.keys('id', 'latitude', 'longitude');
-    expect(station.id).to.equal(id);
+    expect(station).to.include.keys('location', 'LATITUDE', 'LONGITUDE');
   });
 });
