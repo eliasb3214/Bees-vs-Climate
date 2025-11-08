@@ -48,7 +48,7 @@ export async function seedClimateData(){
     const dataStartIndex = allLines.findIndex(l => l.includes(',"NORMALS_ELEMENT",')); 
     if (dataStartIndex === -1) continue;
   
-    for (let i = dataStartIndex; i < allLines.length; i++) {
+    for (let i = dataStartIndex + 1; i < allLines.length; i++) {
       const line = allLines[i].trim();
       if (!line) continue;
 
