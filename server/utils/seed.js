@@ -18,7 +18,8 @@ function parseLine(line) {
 
 async function parseMetaData(data){
   const raw = await fs.readFile(
-    './utils/climateData/1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv', 'utf8'
+    './server/utils/climateData/1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv',
+    'utf8'
   );
   const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
   const headers = parseLine(allLines[0]);
@@ -39,10 +40,10 @@ async function parseMetaData(data){
 
 export async function seedClimateData(){
   let data = {};
-  const files = await getAllCSV('./utils/climateData/');
+  const files = await getAllCSV('./server/utils/climateData/');
   for (const file of files){
     // eslint-disable-next-line no-await-in-loop
-    const raw = await fs.readFile('./utils/climateData/' + file, 'latin1');
+    const raw = await fs.readFile('./server/utils/climateData/' + file, 'latin1');
     const allLines = raw.split(/\r?\n/);
 
     const dataStartIndex = allLines.findIndex(l => l.includes(',"NORMALS_ELEMENT",')); 
