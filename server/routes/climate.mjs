@@ -45,3 +45,49 @@ climate.get('/', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch climate data', details: err.message });
   }
 });
+
+
+climate.get('/metrics', async (req, res) => {
+  try {
+    const exclusionProjection = {
+      _id: 0,
+      location: 0,
+      province: 0,
+      LATITUDE: 0,
+      LONGITUDE: 0
+    };
+    const sample = await db.findOne({}, { projection: exclusionProjection });
+    if (!sample) {
+      return res.json([]);
+    }
+    const topMetricKeys = Object.keys(sample);
+    res.json(topMetricKeys);
+  } catch (err) {
+    res.status(500).json({ 
+      error: 'Failed to fetch top-level metric list', 
+      details: err.message 
+    });
+  }
+});
+
+climate.get('/metrics/:topMetric', async (req, res) => {
+  try {
+    const topMetric = req.params.topMetric;
+    const projection = {
+      _id: 0,
+      [topMetric]: 1
+    };
+    const sample = await db.findOne({}, { projection: projection });
+    if (!sample || !sample[topMetric]) {
+      return res.json([]);
+    }
+    const subMetricObject = sample[topMetric];
+    const subMetricKeys = Object.keys(subMetricObject);
+    res.json(subMetricKeys);
+  } catch (err) {
+    res.status(500).json({ 
+      error: `Failed to fetch sub-metric list for ${req.params.topMetric}`, 
+      details: err.message 
+    });
+  }
+});
