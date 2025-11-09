@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import TrendGraph from './TrendGraph';
+<<<<<<< HEAD
 import DataSelector from './DataSelector';
 
 export default function TrendGraphView(){
@@ -31,10 +32,33 @@ export default function TrendGraphView(){
       } catch (err) {
         console.error(err);
         setChartData({});
+=======
+
+export default function TrendGraphView(){
+  const [selectedMetric, setSelectedMetric] = useState('Temperature');
+  const [chartData, setChartData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!selectedMetric) return;
+    const fetchFilteredData = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch(`/api/climate-summary?metric=${selectedMetric}`);
+        if (!response.ok) {
+          throw new Error('Server response was not ok');
+        }
+        const data = await response.json();
+        setChartData(data);
+      } catch (error) {
+        console.error('Fetching data failed:', error);
+        setChartData([]);
+>>>>>>> d63f800 (add trend graph component)
       } finally {
         setIsLoading(false);
       }
     };
+<<<<<<< HEAD
 
     fetchData();
   }, [selection]);
@@ -51,3 +75,17 @@ export default function TrendGraphView(){
     </div>
   );
 }
+=======
+    fetchFilteredData();
+  }, [selectedMetric]);
+
+  return(
+    <div>
+      {isLoading && (
+        <p>Loading...</p>
+      )}
+      <TrendGraph data={chartData}/>
+    </div>
+  );
+}
+>>>>>>> d63f800 (add trend graph component)

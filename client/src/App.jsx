@@ -16,11 +16,16 @@ import TrendGraph from './components/TrendGraph';
 import TrendGraph from './components/TrendGraphView';
 >>>>>>> fa6499b (add trend graph component)
 
+<<<<<<< HEAD
 function App() {
+=======
+import TrendGraphView from './components/TrendGraphView';
+>>>>>>> d63f800 (add trend graph component)
 
   return (
     <div>
       <h1>Climate Summary</h1>
+<<<<<<< HEAD
       <TrendGraph/>
 <<<<<<< HEAD
 >>>>>>> ec1252d (add plotly dependency)
@@ -166,7 +171,14 @@ export default function App() {
 =======
 =======
 >>>>>>> f677050 (fix slider bug multiple fetches while sliding, minor tweaks)
+<<<<<<< HEAD
 >>>>>>> de8642a (fix slider bug multiple fetches while sliding, minor tweaks)
+=======
+=======
+      <Map />
+      <TrendGraphView/>
+>>>>>>> d63f800 (add trend graph component)
+>>>>>>> 8fb67a9 (add trend graph component)
     </div>
   );
 }
