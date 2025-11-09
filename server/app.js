@@ -11,7 +11,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../client/dist')));
 app.use('/api/bees', bees);
-app.use('/api/climate-summary', climate);
+app.use('/api/climate', climate);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Page not found' });
