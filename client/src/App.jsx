@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import './App.css';
-import TrendGraph from './components/TrendGraph';
+import TrendGraph from './components/TrendGraphView';
 
 function App() {
   const [data, setData] = useState(null);
