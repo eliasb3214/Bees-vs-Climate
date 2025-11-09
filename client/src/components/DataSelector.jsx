@@ -56,7 +56,13 @@ export default function DataSelector({ onSelectionChange }) {
 
   return (
     <div className="data-selector">
-      <select value={dataset} onChange={e => setDataset(e.target.value)}>
+      <select value={dataset} onChange={e => {
+        setSubMetric('');
+        setMetric('');
+        setLocation('');
+        setDataset(e.target.value);
+      }}
+      >
         <option value="climate">Climate</option>
         <option value="bees">Bees</option>
       </select>
@@ -66,12 +72,12 @@ export default function DataSelector({ onSelectionChange }) {
         {metricsList.map(m => <option key={m} value={m}>{m}</option>)}
       </select>
 
-      {dataset === 'climate' && (
+      {dataset === 'climate' &&
         <select value={subMetric} onChange={e => setSubMetric(e.target.value)}>
           <option value="">Select Sub-Metric</option>
           {subMetricsList.map(sm => <option key={sm} value={sm}>{sm}</option>)}
         </select>
-      )}
+      }
 
       <select value={location} onChange={e => setLocation(e.target.value)}>
         <option value="">Select Location</option>

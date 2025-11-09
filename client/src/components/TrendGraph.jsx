@@ -1,16 +1,18 @@
 import Plot from 'react-plotly.js';
 
-export default function TrendGraph({ chartData, metricName = 'Data' }){
-  const monthlyDataEntries = Object.entries(chartData)
-    .filter(([key]) => key !== 'Year');
+export default function TrendGraph({ chartData, metricName = 'Data', dataset }) {
+  let entries = Object.entries(chartData);
+  if (dataset === 'climate') {
+    entries = entries.filter(([key]) => key !== 'Year');
+  }
 
-  const xData = monthlyDataEntries.map(([month]) => month);
-  const yData = monthlyDataEntries.map(([, value]) => value);
+  const xData = entries.map(([key]) => key);
+  const yData = entries.map(([, value]) => value);
 
   if (xData.length === 0) {
     return (
       <div className="trend-chart-container">
-        <p>No monthly data available for the trend chart.</p>
+        <p>No data available for the trend chart.</p>
       </div>
     );
   }
@@ -26,13 +28,9 @@ export default function TrendGraph({ chartData, metricName = 'Data' }){
   ];
 
   const layout = {
-    title: `${metricName} Monthly Trend`,
-    xaxis: {
-      title: 'Month',
-    },
-    yaxis: {
-      title: `${metricName} (\u00b0C)`,
-    },
+    title: `${metricName} ${dataset === 'climate' ? 'Monthly' : 'Yearly'} Trend`,
+    xaxis: { title: dataset === 'climate' ? 'Month' : 'Year' },
+    yaxis: { title: metricName },
   };
 
   return (

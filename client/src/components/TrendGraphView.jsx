@@ -14,10 +14,20 @@ export default function TrendGraphView(){
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const res = await fetch(`/api/${dataset}?metric=${metric}&location=${location}`);
+        const queryParam = dataset === 'bees' ? `province=${location}` : `location=${location}`;
+        const res = await fetch(`/api/${dataset}?metric=${metric}&${queryParam}`);
         const json = await res.json();
-        const final = json?.[0]?.[metric]?.[subMetric] ?? {};
-        setChartData(final);
+
+        if (dataset === 'climate') {
+          const final = json[0][metric][subMetric] ?? {};
+          setChartData(final);
+        } else if (dataset === 'bees') {
+          const yearlyData = {};
+          json.forEach(d => {
+            yearlyData[d.year] = d[subMetric];
+          });
+          setChartData(yearlyData);
+        }
       } catch (err) {
         console.error(err);
         setChartData({});
@@ -33,7 +43,11 @@ export default function TrendGraphView(){
     <div>
       <DataSelector onSelectionChange={setSelection} />
       {isLoading && <p>Loading...</p>}
-      <TrendGraph chartData={chartData} metricName={selection?.subMetric}/>
+      <TrendGraph
+        chartData={chartData}
+        metricName={selection?.subMetric}
+        dataset={selection?.dataset}
+      />
     </div>
   );
 }
