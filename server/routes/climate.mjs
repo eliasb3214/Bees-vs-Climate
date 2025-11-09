@@ -91,3 +91,20 @@ climate.get('/metrics/:topMetric', async (req, res) => {
     });
   }
 });
+climate.get('/locations', async (req, res) => {
+  try {
+    const docs = await db.collection.aggregate([
+      { $group: { _id: '$location' } },
+      { $project: { _id: 0, location: '$_id' } }
+    ]).toArray();
+
+    const locations = docs.map(d => d.location).filter(Boolean);
+
+    return res.json(locations);
+  } catch (err) {
+    res.status(500).json({
+      error: 'Failed to fetch unique location list',
+      details: err.message
+    });
+  }
+});
