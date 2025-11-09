@@ -56,10 +56,32 @@ bees.get('/', async (req, res) => {
       filter.province = province;
     }
     const data = await db.find(filter, { projection: { _id: 0 } });
-    // Removing the id of the object in the response
     const sanitized = data.map(({ _id, ...rest }) => rest); // eslint-disable-line no-unused-vars
     res.json(sanitized);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch bees data', details: err.message });
   }
 });
+
+bees.get('/metrics', async (req, res) => {
+  try {
+    const sample = await db.findOne({}, { projection: { _id: 0, province: 0, year: 0 } });
+    if (!sample) return res.json([]);
+    const metrics = Object.keys(sample);
+    res.json(metrics);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch metrics', details: err.message });
+  }
+});
+
+bees.get('/locations', async (req, res) => {
+  try {
+    const allDocs = await db.find({}, { projection: { _id: 0, province: 1 } });
+    const provinces = [...new Set(allDocs.map(d => d.province))];
+    res.json(provinces);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch unique province list', details: err.message });
+  }
+});
+
+
