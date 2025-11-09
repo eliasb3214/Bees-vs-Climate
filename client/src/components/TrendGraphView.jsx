@@ -1,50 +1,39 @@
 import { useState, useEffect } from 'react';
 import TrendGraph from './TrendGraph';
+import DataSelector from './DataSelector';
 
 export default function TrendGraphView(){
-  const [selectedMetric, setSelectedMetric] = useState('Temperature');
-  const [selectedLocation, setSelectedLocation] = useState('BANFF');
-  const [chartData, setChartData] = useState([]);
+  const [selection, setSelection] = useState(null);
+  const [chartData, setChartData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    if (!selectedMetric) return;
-    const fetchFilteredData = async () => {
+    if (!selection) return;
+    const { dataset, metric, subMetric, location } = selection;
+
+    const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(
-          `/api/climate-summary?metric=${selectedMetric}&location=${selectedLocation}`);
-        if (!response.ok) {
-          throw new Error('Server response was not ok');
-        }
-        const data = await response.json();
-        if(data.length > 0){
-          const metricData = data[0][selectedMetric];
-          const subMetricKeys = Object.keys(metricData);
-          if(subMetricKeys.length > 0){
-            const finalData = metricData[subMetricKeys[0]];
-            setChartData(finalData);
-          }
-        }
-      } catch (error) {
-        console.error('Fetching data failed:', error);
-        setChartData([]);
+        const res = await fetch(`/api/${dataset}?metric=${metric}&location=${location}`);
+        const json = await res.json();
+        const final = json?.[0]?.[metric]?.[subMetric] ?? {};
+        setChartData(final);
+      } catch (err) {
+        console.error(err);
+        setChartData({});
       } finally {
         setIsLoading(false);
       }
     };
-    fetchFilteredData();
-  }, [selectedMetric, selectedLocation]);
 
-  return(
+    fetchData();
+  }, [selection]);
+
+  return (
     <div>
-      {isLoading && 
-        <p>Loading...</p>
-      }
-      <TrendGraph chartData={
-        Object.keys(chartData).length !== 0 ? chartData : { }
-      }
-      metricName={selectedMetric}/>
+      <DataSelector onSelectionChange={setSelection} />
+      {isLoading && <p>Loading...</p>}
+      <TrendGraph chartData={chartData} metricName={selection?.subMetric}/>
     </div>
   );
 }
