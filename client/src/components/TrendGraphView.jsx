@@ -3,6 +3,7 @@ import TrendGraph from './TrendGraph';
 
 export default function TrendGraphView(){
   const [selectedMetric, setSelectedMetric] = useState('Temperature');
+  const [selectedLocation, setSelectedLocation] = useState('BANFF');
   const [chartData, setChartData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -11,12 +12,20 @@ export default function TrendGraphView(){
     const fetchFilteredData = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`/api/climate-summary?metric=${selectedMetric}`);
+        const response = await fetch(
+          `/api/climate-summary?metric=${selectedMetric}&location=${selectedLocation}`);
         if (!response.ok) {
           throw new Error('Server response was not ok');
         }
         const data = await response.json();
-        setChartData(data);
+        if(data.length > 0){
+          const metricData = data[0][selectedMetric];
+          const subMetricKeys = Object.keys(metricData);
+          if(subMetricKeys.length > 0){
+            const finalData = metricData[subMetricKeys[0]];
+            setChartData(finalData);
+          }
+        }
       } catch (error) {
         console.error('Fetching data failed:', error);
         setChartData([]);
@@ -25,14 +34,17 @@ export default function TrendGraphView(){
       }
     };
     fetchFilteredData();
-  }, [selectedMetric]);
+  }, [selectedMetric, selectedLocation]);
 
   return(
     <div>
-      {isLoading && (
+      {isLoading && 
         <p>Loading...</p>
-      )}
-      <TrendGraph data={chartData}/>
+      }
+      <TrendGraph chartData={
+        Object.keys(chartData).length !== 0 ? chartData : { }
+      }
+      metricName={selectedMetric}/>
     </div>
   );
 }
