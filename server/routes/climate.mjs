@@ -4,13 +4,13 @@ import express from 'express';
 export const climate = express.Router();
 
 climate.use(async (req, res, next) => {
-  await db.setCollection('climate');
+  await db.setCollection('climateData');
   next();
 });
 
 climate.get('/', async (req, res) => {
   try {
-    const allowed = ['province', 'metric'];
+    const allowed = ['province', 'metric', 'location'];
     const invalid = Object.keys(req.query).filter(q => !allowed.includes(q));
     if (invalid.length > 0) {
       return res.status(400).json({ error: 'Invalid query parameter(s)' });
@@ -18,6 +18,9 @@ climate.get('/', async (req, res) => {
     const filter = {};
     if (req.query.province) {
       filter.province = req.query.province;
+    }
+    if (req.query.location) {
+      filter.location = req.query.location;
     }
     const projection = { _id: 0 };
     if (req.query.metric) {
@@ -33,6 +36,8 @@ climate.get('/', async (req, res) => {
       }
       projection.location = 1;
       projection.province = 1;
+      projection.longitude = 1;
+      projection.latitude = 1;
     }
     const results = await db.find(filter, { projection });
     res.json(results);
