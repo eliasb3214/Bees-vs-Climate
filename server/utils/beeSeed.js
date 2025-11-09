@@ -82,7 +82,7 @@ async function PopulateDB(db, data, dbName, collection) {
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
   process.loadEnvFile();
-  const filePath = 'server/utils/beeData/32100353.csv';
+  const filePath = './utils/beeData/32100353.csv';
   parseCSV(filePath).then((results) => {
     PopulateDB(db, results, process.env.DB_NAME, 'bees');
   });

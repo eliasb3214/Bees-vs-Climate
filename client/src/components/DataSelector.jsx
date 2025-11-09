@@ -24,13 +24,18 @@ export default function DataSelector({ onSelectionChange }) {
   
   useEffect(() => {
     if (!metric) return;
-    const fetchSubMetrics = async () => {
-      const res = await fetch(`/api/${dataset}/metrics/${metric}`);
-      const data = await res.json();
-      setSubMetricsList(data);
-      setSubMetric('');
-    };
-    fetchSubMetrics();
+    if (dataset === 'climate') {
+      const fetchSubMetrics = async () => {
+        const res = await fetch(`/api/${dataset}/metrics/${metric}`);
+        const data = await res.json();
+        setSubMetricsList(data);
+        setSubMetric('');
+      };
+      fetchSubMetrics();
+    } else {
+      setSubMetricsList([]);
+      setSubMetric(metric);
+    }
   }, [dataset, metric]);
 
   useEffect(() => {
@@ -38,6 +43,7 @@ export default function DataSelector({ onSelectionChange }) {
       const res = await fetch(`/api/${dataset}/locations`);
       const data = await res.json();
       setLocationsList(data);
+      setLocation('');
     };
     fetchLocations();
   }, [dataset]);
@@ -50,7 +56,6 @@ export default function DataSelector({ onSelectionChange }) {
 
   return (
     <div className="data-selector">
-      
       <select value={dataset} onChange={e => setDataset(e.target.value)}>
         <option value="climate">Climate</option>
         <option value="bees">Bees</option>
@@ -61,10 +66,12 @@ export default function DataSelector({ onSelectionChange }) {
         {metricsList.map(m => <option key={m} value={m}>{m}</option>)}
       </select>
 
-      <select value={subMetric} onChange={e => setSubMetric(e.target.value)}>
-        <option value="">Select Sub-Metric</option>
-        {subMetricsList.map(sm => <option key={sm} value={sm}>{sm}</option>)}
-      </select>
+      {dataset === 'climate' && (
+        <select value={subMetric} onChange={e => setSubMetric(e.target.value)}>
+          <option value="">Select Sub-Metric</option>
+          {subMetricsList.map(sm => <option key={sm} value={sm}>{sm}</option>)}
+        </select>
+      )}
 
       <select value={location} onChange={e => setLocation(e.target.value)}>
         <option value="">Select Location</option>
