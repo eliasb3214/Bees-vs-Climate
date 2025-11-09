@@ -61,7 +61,8 @@ bees.get('/', async (req, res) => {
       projection.year = 1;
     }
     const data = await db.find(filter, { projection });
-    res.json(data);
+    const sanitized = data.map(({ _id, ...rest }) => rest);  // eslint-disable-line no-unused-vars
+    res.json(sanitized);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch bees data', details: err.message });
   }
