@@ -1,0 +1,46 @@
+export async function getBees(year, province) {
+  let url = '/api/bees';
+  if (year && province) { 
+    url += `?year=${year}&province=${province}`; 
+  }
+  else if (year) { 
+    url += `?year=${year}`; 
+  }
+  else if (province) { 
+    url += `?province=${province}`; 
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('Failed to fetch bees data');
+  }
+  return response.json();
+}
+
+export async function getClimate(province, metric) {
+  let url = '/api/climate-summary';
+  if (province && metric) {
+    url += `?province=${province}&metric=${metric}`;
+  }
+  else if (province) {
+    url += `?province=${province}`; 
+  }
+  else if (metric) {
+    url += `?metric=${metric}`; 
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch climate data');
+  return res.json();
+}
+
+export function toPlotlyChoropleth(rows = []) {
+  const locations = rows.map(row => row.province);
+  const z = rows.map(r => r.yield);
+  const customdata = rows.map(r => [r.province, r.yield, r.avgTemp, r.avgPrecip]);
+  const hovertemplate =
+    '<b>%{customdata[0]}</b><br>' +
+    'Yield/Colony: %{customdata[1]:.1f} kg<br>' +
+    'Avg Temp: %{customdata[2]:.1f} °C<br>' +
+    'Avg Precip: %{customdata[3]:.0f} mm<extra></extra>';
+  return { locations, z, customdata, hovertemplate };
+}
+
