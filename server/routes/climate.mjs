@@ -11,32 +11,40 @@ climate.use(async (req, res, next) => {
 climate.get('/', async (req, res) => {
   try {
     const allowed = ['province', 'metric'];
-    const invalid = Object.keys(req.query).filter(query => !allowed.includes(query));
+    const invalid = Object.keys(req.query).filter(q => !allowed.includes(q));
     if (invalid.length > 0) {
       return res.status(400).json({ error: 'Invalid query parameter(s)' });
     }
 
-    const province = req.query.province;
-    const metric = req.query.metric;
     const filter = {};
+    if (req.query.province) {
+      filter.province = req.query.province;
+    }
 
-    if (province) {
-      filter.province = province;
-    }
     const projection = { _id: 0 };
-    if (metric) {
-      const fields = metric.split(',').map(s => s.trim());
-      const sample = await db.findOne({}, { projection: { _id: 0, province: 0 } });
-      const keys = sample ? Object.keys(sample) : [];
-      for (const field of fields) {
-        if (!keys.includes(field)) {
-          return res.status(400).json({ error: 'Invalid metric(s)' });
+
+    if (req.query.metric) {
+      const metrics = req.query.metric.split(',').map(x => x.trim());
+      const sample = await db.findOne({}, { projection: { _id: 0 } });
+      if (!sample) return res.json([]);
+
+      const keys = Object.keys(sample);
+
+      for (const m of metrics) {
+        if (!keys.includes(m)) {
+          return res.status(400).json({ error: `Invalid metric: ${m}` });
         }
-        projection[field] = 1;
+        projection[m] = 1;
       }
+
+      // Always include location + province when filtering
+      projection.location = 1;
+      projection.province = 1;
     }
-    const data = await db.find(filter, { projection });
-    res.json(data);
+
+    const results = await db.find(filter, { projection });
+    res.json(results);
+
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch climate data', details: err.message });
   }
