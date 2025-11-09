@@ -1,11 +1,7 @@
-import { useState } from 'react';
-
-export default function TrendGraphView(){
-  const [selectedMetric, setSelectedMetric] = useState(null);
-
+export default function TrendGraph({ data }){
   return(
     <div>
-
+      <p>data</p>
     </div>
   );
 }

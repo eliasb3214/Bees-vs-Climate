@@ -1,5 +1,6 @@
 import './App.css';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import Map from './components/MapWrapper.jsx';
 
 export default function App() {
@@ -10,6 +11,9 @@ export default function App() {
       <Map />
 =======
 import TrendGraph from './components/TrendGraph';
+=======
+import TrendGraph from './components/TrendGraphView';
+>>>>>>> fa6499b (add trend graph component)
 
 function App() {
   const [data, setData] = useState(null);
