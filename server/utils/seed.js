@@ -18,7 +18,8 @@ function parseLine(line) {
 
 async function parseMetaData(data){
   const raw = await fs.readFile(
-    './utils/climateData/1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv', 'utf8'
+    './utils/climateData/1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv',
+    'utf8'
   );
   const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
   const headers = parseLine(allLines[0]);

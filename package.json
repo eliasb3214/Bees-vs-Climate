@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha --timeout 10000 \"server/test/*.test.mjs\"",
-    "start": "node server/bin/www",
+    "start": "cd server && node bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install"
   },
   "repository": {
