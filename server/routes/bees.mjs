@@ -14,13 +14,12 @@ bees.use(async (req, res, next) => {
 
 bees.get('/', async (req, res) => {
   try {
-    const allowed = ['year', 'province'];
+    const allowed = ['year', 'province', 'metric'];
     const invalid = Object.keys(req.query).filter(query => !allowed.includes(query));
     if (invalid.length > 0) {
       return res.status(400).json({ error: 'Invalid query parameter(s)' });
     }
-    const year = req.query.year;
-    const province = req.query.province;
+    const { year, province, metric } = req.query;
     const filter = {};
 
     if (year) {
@@ -55,9 +54,14 @@ bees.get('/', async (req, res) => {
       }
       filter.province = province;
     }
-    const data = await db.find(filter, { projection: { _id: 0 } });
-    const sanitized = data.map(({ _id, ...rest }) => rest); // eslint-disable-line no-unused-vars
-    res.json(sanitized);
+    const projection = { _id: 0 };
+    if (metric) {
+      projection[metric] = 1;
+      projection.province = 1;
+      projection.year = 1;
+    }
+    const data = await db.find(filter, { projection });
+    res.json(data);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch bees data', details: err.message });
   }
