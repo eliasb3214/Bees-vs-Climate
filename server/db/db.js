@@ -108,7 +108,7 @@ class DB {
       await this.collection.insertOne(data);
       saved++;
       process.stdout.write(
-      `Progress: ${saved}/${total} objects saved in ${this.collection.collectionName}\r`
+        `Progress: ${saved}/${total} objects saved in ${this.collection.collectionName}\r`
       );
     }
 
@@ -150,15 +150,15 @@ class DB {
     return result.deletedCount;
   }
   async PopulateDB(data, collection) {
-  try {
-    await this.dropCollection(collection).catch(() => {});
-    await this.createCollection(collection);
-    await this.setCollection(collection);
-    await this.insertBigMany(data);
-  } catch (err) {
-    console.error(err);
+    try {
+      await this.dropCollection(collection).catch(() => {});
+      await this.createCollection(collection);
+      await this.setCollection(collection);
+      await this.insertBigMany(data);
+    } catch (err) {
+      console.error(err);
+    }
   }
-}
 }
 
 export const db = new DB();
