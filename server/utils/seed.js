@@ -1,26 +1,17 @@
-
 import * as fs from 'fs/promises';
-import { extname } from 'path';
-
+import path from 'path';
+import { rootCertificates } from 'tls';
 const MONTHS = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Year'
 ];
 
-async function getAllCSV(folder){
-  const files = await fs.readdir(folder);
-  return files.filter(file => extname(file).toLowerCase() === '.csv');
-}
-
 function parseLine(line) {
   return line.split(',').map(x => x.replace(/^"|"$/g, '').trim());
 }
 
-async function parseMetaData(data){
-  const raw = await fs.readFile(
-    './utils/climateData/1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv',
-    'utf8'
-  );
+async function parseMetaData(filePath, data){
+  const raw = await fs.readFile(filePath, 'latin1');
   const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
   const headers = parseLine(allLines[0]);
   const usedStations = [];
@@ -38,54 +29,48 @@ async function parseMetaData(data){
   return data;
 }
 
-export async function seedClimateData(){
+export async function seedClimateData(filePath, datafile, metadata){
   let data = {};
-  const files = await getAllCSV('./utils/climateData/');
-  for (const file of files){
-    // eslint-disable-next-line no-await-in-loop
-    const raw = await fs.readFile('./utils/climateData/' + file, 'latin1');
-    const allLines = raw.split(/\r?\n/);
+  const raw = await fs.readFile(path.join(filePath, datafile), 'latin1');
+  const allLines = raw.split(/\r?\n/);
 
-    const dataStartIndex = allLines.findIndex(l => l.includes(',"NORMALS_ELEMENT",')); 
-    if (dataStartIndex === -1) continue;
-  
-    for (let i = dataStartIndex + 1; i < allLines.length; i++) {
-      const line = allLines[i].trim();
-      if (!line) continue;
+  const dataStartIndex = allLines.findIndex(l => l.includes(',"NORMALS_ELEMENT",')); 
 
-      const parts = parseLine(line);
-      if (parts.length < 10) continue;
+  for (let i = dataStartIndex + 1; i < allLines.length; i++) {
+    const line = allLines[i].trim();
+    if (!line) continue;
 
-      const location = parts[0];
-      const province = parts[1];
-      const elementGroup = parts[3];
-      const normalsElement = parts[4];
+    const parts = parseLine(line);
+    if (parts.length < 10) continue;
 
-      // Next 13 entries are Jan-Dec + Year
-      const valueSlice = parts.slice(5, 5 + MONTHS.length);
-      const values = {};
+    const location = parts[0];
+    const province = parts[1];
+    const elementGroup = parts[3];
+    const normalsElement = parts[4];
 
-      for (let m = 0; m < MONTHS.length; m++) {
-        const val = valueSlice[m];
-        const num = Number(val);
-        values[MONTHS[m]] = isNaN(num) ? val : num;
-      }
+    // Next 13 entries are Jan-Dec + Year
+    const valueSlice = parts.slice(5, 5 + MONTHS.length);
+    const values = {};
 
-      if (!data[location]){
-        data[location] = {};
-      }
-      if (!data[location][elementGroup]){
-        data[location][elementGroup] = {};
-      }
-      data[location][elementGroup][normalsElement] = values;
-      data[location]['province'] = province;
+    for (let m = 0; m < MONTHS.length; m++) {
+      const val = valueSlice[m];
+      const num = Number(val);
+      values[MONTHS[m]] = isNaN(num) ? val : num;
     }
+
+    if (!data[location]){
+      data[location] = {};
+    }
+    if (!data[location][elementGroup]){
+      data[location][elementGroup] = {};
+    }
+    data[location][elementGroup][normalsElement] = values;
+    data[location]['province'] = province;
   }
-  data = await parseMetaData(data);
+  data = await parseMetaData(path.join(filePath, metadata), data);
   const docs = Object.entries(data).map(([location, value]) => ({
     location,
     ...value
   }));
   return docs;
 }
-seedClimateData();
