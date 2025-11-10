@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Selector from './Selector';
 
 export default function DataSelector({ onSelectionChange }) {
-  const [dataset, setDataset] = useState('climate');
+  const [dataset, setDataset] = useState('');
   const [metric, setMetric] = useState('');
   const [subMetric, setSubMetric] = useState('');
   const [location, setLocation] = useState('');
@@ -11,30 +11,25 @@ export default function DataSelector({ onSelectionChange }) {
   const [subMetricsList, setSubMetricsList] = useState([]);
   const [locationsList, setLocationsList] = useState([]);
 
-  useEffect(() => {
-    const fetchMetrics = async () => {
-      const res = await fetch(`/api/${dataset}/metrics`);
-      const data = await res.json();
-      setMetricsList(data);
-      setMetric('');
-      setSubMetric('');
-    };
-    const fetchLocations = async () => {
-      const res = await fetch(`/api/${dataset}/locations`);
-      const data = await res.json();
-      setLocationsList(data);
-      setLocation('');
-    };
-    fetchLocations();
-    fetchMetrics();
-  }, [dataset]);
+  async function onDataSetChange(e){
+    const newDataSet = e.target.value;
+    setDataset(newDataSet);
+    setLocation('');
+    setMetric('');
+    setSubMetric('');
+    const metricsRes = await fetch(`/api/${newDataSet}/metrics`);
+    setMetricsList(await metricsRes.json());
+    
+    const locationsRes = await fetch(`/api/${newDataSet}/locations`);
+    setLocationsList(await locationsRes.json());
+  }
 
-  
-  useEffect(() => {
-    if (!metric) return;
+  async function onMetricChange(newMetric){
+    setMetric(newMetric);
+    if (!newMetric) return;
     if (dataset === 'climate') {
       const fetchSubMetrics = async () => {
-        const res = await fetch(`/api/${dataset}/metrics/${metric}`);
+        const res = await fetch(`/api/${dataset}/metrics/${newMetric}`);
         const data = await res.json();
         setSubMetricsList(data);
         setSubMetric('');
@@ -42,9 +37,9 @@ export default function DataSelector({ onSelectionChange }) {
       fetchSubMetrics();
     } else {
       setSubMetricsList([]);
-      setSubMetric(metric);
+      setSubMetric(newMetric);
     }
-  }, [dataset, metric]);
+  }
 
   useEffect(() => {
     if (dataset && metric && subMetric && location) {
@@ -54,17 +49,12 @@ export default function DataSelector({ onSelectionChange }) {
 
   return (
     <div className="data-selector">
-      <select value={dataset} onChange={e => {
-        setSubMetric('');
-        setMetric('');
-        setLocation('');
-        setDataset(e.target.value);
-      }}
-      >
+      <select value={dataset} onChange={onDataSetChange}>
+        <option value="">Select DataSet</option>
         <option value="climate">Climate</option>
         <option value="bees">Bees</option>
       </select>
-      <Selector name="Metric" value={metric} onChange={setMetric} list={metricsList}/>
+      <Selector name="Metric" value={metric} onChange={onMetricChange} list={metricsList}/>
       {dataset === 'climate' &&
         <Selector 
           value={subMetric} 
