@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Selector from './Selector';
 
 export default function DataSelector({ onSelectionChange }) {
   const [dataset, setDataset] = useState('climate');
@@ -18,6 +19,13 @@ export default function DataSelector({ onSelectionChange }) {
       setMetric('');
       setSubMetric('');
     };
+    const fetchLocations = async () => {
+      const res = await fetch(`/api/${dataset}/locations`);
+      const data = await res.json();
+      setLocationsList(data);
+      setLocation('');
+    };
+    fetchLocations();
     fetchMetrics();
   }, [dataset]);
 
@@ -39,16 +47,6 @@ export default function DataSelector({ onSelectionChange }) {
   }, [dataset, metric]);
 
   useEffect(() => {
-    const fetchLocations = async () => {
-      const res = await fetch(`/api/${dataset}/locations`);
-      const data = await res.json();
-      setLocationsList(data);
-      setLocation('');
-    };
-    fetchLocations();
-  }, [dataset]);
-
-  useEffect(() => {
     if (dataset && metric && subMetric && location) {
       onSelectionChange({ dataset, metric, subMetric, location });
     }
@@ -66,24 +64,16 @@ export default function DataSelector({ onSelectionChange }) {
         <option value="climate">Climate</option>
         <option value="bees">Bees</option>
       </select>
-
-      <select value={metric} onChange={e => setMetric(e.target.value)}>
-        <option value="">Select Metric</option>
-        {metricsList.map(m => <option key={m} value={m}>{m}</option>)}
-      </select>
-
+      <Selector name="Metric" value={metric} onChange={setMetric} list={metricsList}/>
       {dataset === 'climate' &&
-        <select value={subMetric} onChange={e => setSubMetric(e.target.value)}>
-          <option value="">Select Sub-Metric</option>
-          {subMetricsList.map(sm => <option key={sm} value={sm}>{sm}</option>)}
-        </select>
+        <Selector 
+          value={subMetric} 
+          onChange={setSubMetric} 
+          list={subMetricsList} 
+          name="Sub-Metric" 
+        />
       }
-
-      <select value={location} onChange={e => setLocation(e.target.value)}>
-        <option value="">Select Location</option>
-        {locationsList.map(loc => <option key={loc} value={loc}>{loc}</option>)}
-      </select>
-
+      <Selector value={location} onChange={setLocation} list={locationsList} name="location"/>
     </div>
   );
 }
