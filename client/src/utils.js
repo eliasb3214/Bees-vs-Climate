@@ -28,7 +28,9 @@ export async function getClimate(province, metric) {
     url += `?metric=${metric}`; 
   }
   const res = await fetch(url);
-  if (!res.ok) throw new Error('Failed to fetch climate data');
+  if (!res.ok) {
+    throw new Error('Failed to fetch climate data');
+  }
   return res.json();
 }
 
@@ -39,8 +41,8 @@ export function toPlotlyChoropleth(rows = []) {
   const hovertemplate =
     '<b>%{customdata[0]}</b><br>' +
     'Yield/Colony: %{customdata[1]:.1f} kg<br>' +
-    'Avg Temp: %{customdata[2]:.1f} °C<br>' +
-    'Avg Precip: %{customdata[3]:.0f} mm<extra></extra>';
+    'Avg Temp: %{customdata[2]:.2f} °C<br>' +
+    'Avg Precip: %{customdata[3]:.2f} mm<extra></extra>';
   return { locations, z, customdata, hovertemplate };
 }
 
