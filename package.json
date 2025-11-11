@@ -6,7 +6,8 @@
   "scripts": {
     "test": "mocha --timeout 10000 \"server/test/*.test.mjs\"",
     "start": "cd server && node bin/www",
-    "build": "cd client && npm install && npm run build && cd ../server && npm install"
+    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "seed": "node server/utils/populateDB.js"
   },
   "repository": {
     "type": "git",
@@ -21,5 +22,8 @@
   "dependencies": {
     "mocha": "^11.7.4",
     "mongodb": "^6.20.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.1"
   }
 }
