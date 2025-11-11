@@ -11,21 +11,21 @@ export default function MapWrapper() {
   const MIN_YEAR = 1991;
   const MAX_YEAR = 2024;
   
-    useEffect(() => {
-      const fetchData = async () => {
-        try {
-          setLoading(true);
-          setErr(null);
-          const data = await load(year);
-          setRows(data);
-        } catch (e) {
-          setErr(e.message || 'Load failed');
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchData();
-    }, [year]);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        setErr(null);
+        const data = await load(year);
+        setRows(data);
+      } catch (e) {
+        setErr(e.message || 'Load failed');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, [year]);
   
   return (
     <div>

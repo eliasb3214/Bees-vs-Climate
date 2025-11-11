@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
 import './App.css';
-import Map from './components/MapWrapper.jsx'
+import Map from './components/MapWrapper.jsx';
 
 export default function App() {
 
