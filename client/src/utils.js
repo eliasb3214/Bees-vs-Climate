@@ -12,9 +12,6 @@ const CODE_TO_NAME = {
 
 function toName(province) {
   const raw = province ?? '';
-  if (!raw) { 
-    return null; 
-  }
   if (PROVINCES.includes(raw)) { 
     return raw;          
   }
@@ -76,18 +73,25 @@ export async function load(year) {
   const climateByProv = new Map();
   for (const climate of climates) {
     const provName = toName(climate.province);
+    // Need to account for encoding glitch
     const tempSeries =
     climate?.Temperature?.['Daily Average (Â°C)'] ??
     climate?.Temperature?.['Daily Average (°C)'];
     const temperature = tempSeries?.Year;
     const precip = climate?.Precipitation?.['Precipitation (mm)']?.Year;
-    if (!climateByProv.has(provName)) climateByProv.set(provName, { temperature: [], precip: [] });
-    if (Number.isFinite(temperature)) climateByProv.get(provName).temperature.push(temperature);
-    if (Number.isFinite(precip)) climateByProv.get(provName).precip.push(precip);
+    if (!climateByProv.has(provName)) {
+      climateByProv.set(provName, { temperature: [], precip: [] });
+    }
+    // Need isFinite to check if it returns NaN, not just null or undefined
+    if (Number.isFinite(temperature)) { 
+      climateByProv.get(provName).temperature.push(temperature); 
+    }
+    if (Number.isFinite(precip)) {
+      climateByProv.get(provName).precip.push(precip);
+    }
   }
-
+  // compute avg per province and merge bees and climate
   const avgByProv = averageByProvince(climateByProv);
-
   const merged = bees
     .filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0)
     .map(bee => {

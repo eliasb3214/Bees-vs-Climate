@@ -5,12 +5,12 @@ import { load } from './utils.js';
 
 export default function App() {
   const [rows, setRows] = useState([]);
+  const [uiYear, setUiYear] = useState(2020);
   const [year, setYear] = useState(2020);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(null);
   const MIN_YEAR = 1991;
   const MAX_YEAR = 2024;
-  const YEARS = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,25 +29,25 @@ export default function App() {
   }, [year]);
 
   return (
-    <div style={{ padding: 16 }}>
+    <div>
       <h1>Bee Production vs Climate</h1>
       <label>
-        Year: {year}
+        Year: {uiYear}
         <br />
-        <input
+      </label>
+      {err && <p style={{ color: 'red' }}>{err}</p>}
+      <div>
+        {loading && <p style={{ textAlign: 'center', fontWeight: 'bold'}}>Loading…</p>}
+        {rows.length > 0 && <ClotlyMap rows={rows} />}
+      </div>
+      <input
         type="range"
         min={MIN_YEAR}
         max={MAX_YEAR}
-        value={year}
-        onChange={e => setYear(e.target.value)}
+        value={uiYear}
+        onChange={e => setUiYear(e.target.value)}
+        onMouseUp={e => setYear(e.target.value)}
         />
-      </label>
-      {err && <p style={{ color: 'red' }}>{err}</p>}
-      <div style={{ marginTop: 8 }}>
-        {loading ? (
-          <p style={{ textAlign: 'center', fontWeight: 'bold'}}>Loading…</p>
-        ) : ( rows.length > 0 && <ClotlyMap rows={rows} /> )}
-      </div>
     </div>
   );
 }
