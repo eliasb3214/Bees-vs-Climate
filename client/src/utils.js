@@ -86,13 +86,7 @@ export async function load(year) {
     if (Number.isFinite(precip)) climateByProv.get(provName).precip.push(precip);
   }
 
-  const avg = arr => arr.length ? arr.reduce((sum, value) => sum + value, 0) / arr.length : null;
-  const avgByProv = new Map(
-    [...climateByProv.entries()].map(([name, vals]) => [
-      name,
-      { avgTemp: avg(vals.temperature), avgPrecip: avg(vals.precip) }
-    ])
-  );
+  const avgByProv = averageByProvince(climateByProv);
 
   const merged = bees
     .filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0)
@@ -107,5 +101,18 @@ export async function load(year) {
       };
     });
   return merged;
+}
+
+export function avg(arr) {
+  return arr.length ? arr.reduce((sum, value) => sum + value, 0) / arr.length : null;
+}
+
+export function averageByProvince(climateByProv) {
+  return new Map(
+    [...climateByProv.entries()].map(([name, vals]) => [
+      name,
+      { avgTemp: avg(vals.temperature), avgPrecip: avg(vals.precip) }
+    ])
+  );
 }
 

@@ -8,6 +8,9 @@ export default function App() {
   const [year, setYear] = useState(2020);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(null);
+  const MIN_YEAR = 1991;
+  const MAX_YEAR = 2024;
+  const YEARS = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,13 +32,15 @@ export default function App() {
     <div style={{ padding: 16 }}>
       <h1>Bee Production vs Climate</h1>
       <label>
-        Year:
+        Year: {year}
         <br />
-        <select value={year} onChange={e => setYear(e.target.value)}>
-          {Array.from({ length: 2024 - 1991 + 1 }, (_, i) => 1991 + i).map(year => (
-            <option key={year} value={year}>{year}</option>
-          ))}
-        </select>
+        <input
+        type="range"
+        min={MIN_YEAR}
+        max={MAX_YEAR}
+        value={year}
+        onChange={e => setYear(e.target.value)}
+        />
       </label>
       {err && <p style={{ color: 'red' }}>{err}</p>}
       <div style={{ marginTop: 8 }}>
