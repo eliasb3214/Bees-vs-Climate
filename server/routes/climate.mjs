@@ -1,13 +1,59 @@
+/**
+ * @swagger
+ * tags:
+ *   name: Climate
+ *   description: Climate measurement API
+ */
+
 import { db } from '../db/db.js';
 import express from 'express';
 
 export const climate = express.Router();
 
+/**
+ * Middleware: ensures correct collection is selected
+ */
 climate.use(async (req, res, next) => {
   await db.setCollection('climateData');
   next();
 });
 
+/**
+ * @swagger
+ * /climate:
+ *   get:
+ *     summary: Get climate data filtered by province, metric, or location
+ *     tags: [Climate]
+ *     parameters:
+ *       - in: query
+ *         name: province
+ *         schema:
+ *           type: string
+ *         description: Filter results by province
+ *       - in: query
+ *         name: location
+ *         schema:
+ *           type: string
+ *         description: Filter results by location/station
+ *       - in: query
+ *         name: metric
+ *         schema:
+ *           type: string
+ *         description: Comma-separated list of metrics to include (e.g. temp,precip)
+ *     responses:
+ *       200:
+ *         description: Successfully returned climate data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *       400:
+ *         description: Invalid query parameter or metric name
+ *       500:
+ *         description: Server error
+ */
 climate.get('/', async (req, res) => {
   try {
     const allowed = ['province', 'metric', 'location'];
@@ -46,7 +92,24 @@ climate.get('/', async (req, res) => {
   }
 });
 
-
+/**
+ * @swagger
+ * /climate/metrics:
+ *   get:
+ *     summary: Get list of available top-level metric groups
+ *     tags: [Climate]
+ *     responses:
+ *       200:
+ *         description: List of metric names
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: string
+ *       500:
+ *         description: Server error
+ */
 climate.get('/metrics', async (req, res) => {
   try {
     const exclusionProjection = {
@@ -70,6 +133,31 @@ climate.get('/metrics', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /climate/metrics/{topMetric}:
+ *   get:
+ *     summary: Get list of sub-metrics under a given top-level metric
+ *     tags: [Climate]
+ *     parameters:
+ *       - in: path
+ *         name: topMetric
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: A top-level metric name (e.g., temperature, precipitation)
+ *     responses:
+ *       200:
+ *         description: List of available sub-metrics under the given group
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: string
+ *       500:
+ *         description: Server error
+ */
 climate.get('/metrics/:topMetric', async (req, res) => {
   try {
     const topMetric = req.params.topMetric;
@@ -91,6 +179,25 @@ climate.get('/metrics/:topMetric', async (req, res) => {
     });
   }
 });
+
+/**
+ * @swagger
+ * /climate/locations:
+ *   get:
+ *     summary: Get list of unique climate station locations
+ *     tags: [Climate]
+ *     responses:
+ *       200:
+ *         description: List of locations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: string
+ *       500:
+ *         description: Server error
+ */
 climate.get('/locations', async (req, res) => {
   try {
     const docs = await db.collection.aggregate([
