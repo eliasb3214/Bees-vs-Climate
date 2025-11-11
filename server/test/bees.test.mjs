@@ -38,4 +38,26 @@ describe('Bees route validation tests', () => {
     }]);
   });
 
+  it('should filter by year', async () => {
+    const findStub = sinon.stub(db, 'find').resolves([{
+      '_id': {
+        '$oid': '690182abc33f86f0b37d0c90'
+      },
+      'province': 'Quebec',
+      'year': 1924,
+      'production': 4352000,
+      'colonyCount': 89830
+    }]);
+    const res = await request(app).get('/').query({ year: 1924 });
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    expect(findStub.calledWith({ year: 1924 })).to.be.true;
+    expect(res.body).to.deep.equal([{
+      province: 'Quebec',
+      year: 1924,
+      production: 4352000,
+      colonyCount: 89830
+    }]);
+  })
+ 
 });
