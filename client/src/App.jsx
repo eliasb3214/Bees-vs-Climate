@@ -23,7 +23,7 @@ import TrendGraphView from './components/TrendGraphView';
 >>>>>>> d63f800 (add trend graph component)
 
   return (
-    <div>
+    <div className="app-container">
       <h1>Climate Summary</h1>
 <<<<<<< HEAD
       <TrendGraph/>
