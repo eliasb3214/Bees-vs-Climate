@@ -57,9 +57,15 @@ function toName(province) {
 
 export default function App() {
   const [rows, setRows] = useState([]);
+  const [uiYear, setUiYear] = useState(2020);
   const [year, setYear] = useState(2020);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(null);
+<<<<<<< HEAD
+=======
+  const MIN_YEAR = 1991;
+  const MAX_YEAR = 2024;
+>>>>>>> de8642a (fix slider bug multiple fetches while sliding, minor tweaks)
 
   useEffect(() => {
     load(year);
@@ -117,9 +123,10 @@ export default function App() {
   }
 
   return (
-    <div style={{ padding: 16 }}>
+    <div>
       <h1>Bee Production vs Climate</h1>
       <label>
+<<<<<<< HEAD
         Year:
         <br />
         <select value={year} onChange={e => setYear(Number(e.target.value))}>
@@ -127,6 +134,25 @@ export default function App() {
             <option key={y} value={y}>{y}</option>
           ))}
         </select>
+=======
+        Year: {uiYear}
+        <br />
+      </label>
+      {err && <p style={{ color: 'red' }}>{err}</p>}
+      <div>
+        {loading && <p style={{ textAlign: 'center', fontWeight: 'bold'}}>Loading…</p>}
+        {rows.length > 0 && <ClotlyMap rows={rows} />}
+      </div>
+      <input
+        type="range"
+        min={MIN_YEAR}
+        max={MAX_YEAR}
+        value={uiYear}
+        onChange={e => setUiYear(e.target.value)}
+        onMouseUp={e => setYear(e.target.value)}
+        />
+<<<<<<< HEAD
+>>>>>>> de8642a (fix slider bug multiple fetches while sliding, minor tweaks)
       </label>
       {err && <p style={{ color: 'red' }}>{err}</p>}
       <div style={{ marginTop: 8 }}>
@@ -135,7 +161,12 @@ export default function App() {
         ) : ( rows.length > 0 && <ClotlyMap rows={rows} /> )}
       </div>
 >>>>>>> ee0b5d5 (fix utils, implement app, implement map and add geo json file for canada)
+<<<<<<< HEAD
 >>>>>>> bb1d3f7 (fix utils, implement app, implement map and add geo json file for canada)
+=======
+=======
+>>>>>>> f677050 (fix slider bug multiple fetches while sliding, minor tweaks)
+>>>>>>> de8642a (fix slider bug multiple fetches while sliding, minor tweaks)
     </div>
   );
 }
