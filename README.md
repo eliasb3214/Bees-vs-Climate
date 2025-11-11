@@ -28,3 +28,18 @@ You can do api requests from your browser to the routes:
 -       (optional) province="Province Name"
 -       (optional) year=2000
 
+## Attributions
+
+### Datasets
+- Honey Bee Colonies: Statistics Canada Table 32-10-0353-01  
+- Canadian Climate Normals (1991–2020): Environment and Climate Change Canada 
+- Canada Provinces GeoJSON: https://gist.github.com/M1r1k/d5731bf39e1dfda5b53b4e4c560d968d#file-canada_provinces-geo-json
+
+### Libraries
+- Plotly.js (for interactive maps and charts)
+
+- React (frontend framework)
+
+- Vite (development environment)
+
+- Node.js + Express (server)
