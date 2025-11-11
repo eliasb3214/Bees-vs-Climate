@@ -33,7 +33,7 @@ export default function Map({ rows = [] }) {
       text: 'Yield per Colony (kg)',
       x: 1,
       xanchor: 'right',
-      font: { size: 20, color: 'white' }
+      font: { size: 20, color: 'blue' }
     },
     // eslint-disable-next-line camelcase
     paper_bgcolor: 'rgba(0,0,0,0)',
