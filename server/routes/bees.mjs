@@ -1,8 +1,18 @@
+/**
+ * @swagger
+ * tags:
+ *   name: Bees
+ *   description: Bee statistics API endpoints
+ */
+
 import { db } from '../db/db.js';
 import express from 'express';
 
 export const bees = express.Router();
 
+/**
+ * Middleware: ensures the "bees" collection is selected.
+ */
 bees.use(async (req, res, next) => {
   try{
     await db.setCollection('bees');
@@ -12,6 +22,44 @@ bees.use(async (req, res, next) => {
   }
 });
 
+/**
+ * @swagger
+ * /bees:
+ *   get:
+ *     summary: Get bee data filtered by year, province, or metric
+ *     tags: [Bees]
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: integer
+ *           minimum: 1924
+ *           maximum: 2024
+ *         description: Filter results by year
+ *       - in: query
+ *         name: province
+ *         schema:
+ *           type: string
+ *         description: Filter results by province
+ *       - in: query
+ *         name: metric
+ *         schema:
+ *           type: string
+ *         description: If provided, only return this metric (plus province & year)
+ *     responses:
+ *       200:
+ *         description: Successfully returned filtered data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *       400:
+ *         description: Invalid query parameter or validation error
+ *       500:
+ *         description: Server error
+ */
 bees.get('/', async (req, res) => {
   try {
     const allowed = ['year', 'province', 'metric'];
@@ -68,6 +116,24 @@ bees.get('/', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /bees/metrics:
+ *   get:
+ *     summary: Get list of available metric fields
+ *     tags: [Bees]
+ *     responses:
+ *       200:
+ *         description: List of metric names
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: string
+ *       500:
+ *         description: Server error
+ */
 bees.get('/metrics', async (req, res) => {
   try {
     const sample = await db.findOne({}, { projection: { _id: 0, province: 0, year: 0 } });
@@ -79,6 +145,24 @@ bees.get('/metrics', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /bees/locations:
+ *   get:
+ *     summary: Get a list of available provinces
+ *     tags: [Bees]
+ *     responses:
+ *       200:
+ *         description: List of provinces
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: string
+ *       500:
+ *         description: Server error
+ */
 bees.get('/locations', async (req, res) => {
   try {
     const allDocs = await db.find({}, { projection: { _id: 0, province: 1 } });
@@ -88,5 +172,3 @@ bees.get('/locations', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch unique province list', details: err.message });
   }
 });
-
-
