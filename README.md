@@ -21,12 +21,17 @@ For this project to work you need to make a .env in the root with:
 ATLAS_URI variable with mongodb atlas connection string
 DB_NAME variable with the name of your database in your cluster
 (The collection names are hardcoded)
-Then you need to run npm start
+Go to client and run npm run build
+Then you need to go back to root and run npm start
 (This will start the server, which currently does not serve react yet)
 You can do api requests from your browser to the routes:
 - /api/bees
 -       (optional) province="Province Name"
 -       (optional) year=2000
+- /api/climate-summary
+-       (optional) province="Province Name"
+-       (optional) metric="Metric 1, Metric 2, etc."
+The app will be available in localhost:3000
 
 ## Attributions
 
