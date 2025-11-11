@@ -58,7 +58,7 @@ describe('Bees route validation tests', () => {
       production: 4352000,
       colonyCount: 89830
     }]);
-  })
+  });
 
   it('should return 400 for a bad query', async () => {
     const findStub = sinon.stub(db, 'find').resolves([{
@@ -74,7 +74,7 @@ describe('Bees route validation tests', () => {
     expect(res.status).to.equal(400);
     expect(res.body).to.be.an('object');
     expect(findStub.calledWith({ test: 10})).to.be.false;
-  })
+  });
 
   it('should return 400 for a bad province', async() => {
     const findStub = sinon.stub(db, 'find').resolves([{
@@ -90,7 +90,7 @@ describe('Bees route validation tests', () => {
     expect(res.status).to.equal(400);
     expect(res.body).to.be.an('object');
     expect(findStub.calledWith({ province: 'Test'})).to.be.false;
-  })
+  });
 
   it('should return 400 for a bad year', async() => {
     const findStub = sinon.stub(db, 'find').resolves([{
@@ -106,6 +106,6 @@ describe('Bees route validation tests', () => {
     expect(res.status).to.equal(400);
     expect(res.body).to.be.an('object');
     expect(findStub.calledWith({ province: 'Test'})).to.be.false;
-  })
+  });
  
 });
