@@ -1,7 +1,7 @@
 const PROVINCES = [
-  'Ontario','Quebec','Alberta','British Columbia','Manitoba',
-  'Saskatchewan','Nova Scotia','New Brunswick',
-  'Newfoundland and Labrador','Prince Edward Island'
+  'Ontario', 'Quebec', 'Alberta', 'British Columbia', 'Manitoba',
+  'Saskatchewan', 'Nova Scotia', 'New Brunswick',
+  'Newfoundland and Labrador', 'Prince Edward Island'
 ];
 
 const CODE_TO_NAME = {
@@ -23,11 +23,9 @@ export async function getBees(year, province) {
   let url = '/api/bees';
   if (year && province) { 
     url += `?year=${year}&province=${province}`; 
-  }
-  else if (year) { 
+  } else if (year) { 
     url += `?year=${year}`; 
-  }
-  else if (province) { 
+  } else if (province) { 
     url += `?province=${province}`; 
   }
   const response = await fetch(url);
@@ -41,11 +39,9 @@ export async function getClimate(province, metric) {
   let url = '/api/climate-summary';
   if (province && metric) {
     url += `?province=${province}&metric=${metric}`;
-  }
-  else if (province) {
+  } else if (province) {
     url += `?province=${province}`; 
-  }
-  else if (metric) {
+  } else if (metric) {
     url += `?metric=${metric}`; 
   }
   const res = await fetch(url);
@@ -75,7 +71,7 @@ export async function load(year) {
     const provName = toName(climate.province);
     // Need to account for encoding glitch
     const tempSeries =
-    climate?.Temperature?.['Daily Average (Â°C)'] ??
+      climate?.Temperature?.['Daily Average (Â°C)'] ??
     climate?.Temperature?.['Daily Average (°C)'];
     const temperature = tempSeries?.Year;
     const precip = climate?.Precipitation?.['Precipitation (mm)']?.Year;

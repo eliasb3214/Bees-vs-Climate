@@ -47,7 +47,7 @@ export default function App() {
         value={uiYear}
         onChange={e => setUiYear(e.target.value)}
         onMouseUp={e => setYear(e.target.value)}
-        />
+      />
     </div>
   );
 }
