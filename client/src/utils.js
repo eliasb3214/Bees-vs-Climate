@@ -63,8 +63,32 @@ export function toPlotlyChoropleth(rows = []) {
   return { locations, z, customdata, hovertemplate };
 }
 
+export async function getBeeSummary(from, to) {
+  const url = `/api/bees/summary?from=${from}&to=${to}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch bee summary');
+  return res.json();
+}
+
 export async function load(year) {
   const bees = await getBees(year);
+  const avgByProv = await processClimateData();
+  const merged = bees
+    .filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0)
+    .map(bee => {
+      const climate = avgByProv.get(bee.province);
+      const yieldPerColony = bee.production / bee.colonyCount;
+      return {
+        province: bee.province,
+        yield: Number.isFinite(yieldPerColony) ? yieldPerColony : null,
+        avgTemp: climate?.avgTemp ?? null,
+        avgPrecip: climate?.avgPrecip ?? null,
+      };
+    });
+  return merged;
+}
+
+export async function processClimateData(){
   const climates = await getClimate();
   const climateByProv = new Map();
   for (const climate of climates) {
@@ -87,20 +111,7 @@ export async function load(year) {
     }
   }
   // compute avg per province and merge bees and climate
-  const avgByProv = averageByProvince(climateByProv);
-  const merged = bees
-    .filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0)
-    .map(bee => {
-      const climate = avgByProv.get(bee.province);
-      const yieldPerColony = bee.production / bee.colonyCount;
-      return {
-        province: bee.province,
-        yield: Number.isFinite(yieldPerColony) ? yieldPerColony : null,
-        avgTemp: climate?.avgTemp ?? null,
-        avgPrecip: climate?.avgPrecip ?? null,
-      };
-    });
-  return merged;
+  return averageByProvince(climateByProv);
 }
 
 export function avg(arr) {
