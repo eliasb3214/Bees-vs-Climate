@@ -76,7 +76,7 @@ export default function CorrelationSummary({ from = 2000, to = 2020 }) {
     <div className="w-full flex flex-col items-center p-4 space-y-6"
       style={{ width: '100%', height: '500px' }}>
       <h2 className="text-xl font-semibold">
-        Bee–Climate Correlations ({from}–{to})
+        Bee-Climate Correlations ({from}-{to})
       </h2>
 
       <div className="flex space-x-4">

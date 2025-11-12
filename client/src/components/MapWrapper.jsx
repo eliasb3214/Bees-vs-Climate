@@ -29,6 +29,7 @@ export default function MapWrapper() {
   
   return (
     <div>
+      <h2>Climate Summary</h2>
       <label>
         Year: {uiYear}
         <br />

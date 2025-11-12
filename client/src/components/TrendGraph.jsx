@@ -35,6 +35,7 @@ export default function TrendGraph({ chartData, metricName = 'Data', dataset }) 
 
   return (
     <div className="trend-chart-container">
+      <h2>General Climate and Bee related charts</h2>
       <Plot 
         data={data} 
         layout={layout}
