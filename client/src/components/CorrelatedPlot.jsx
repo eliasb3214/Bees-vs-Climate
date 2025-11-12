@@ -74,7 +74,7 @@ export default function CorrelationSummary({ from = 2000, to = 2020 }) {
 
   return (
     <div className="w-full flex flex-col items-center p-4 space-y-6"
-      style={{ width: '100%', height: '500px' }}>
+      style={{ minHeight: '500px', width: '100%' }}>
       <h2 className="text-xl font-semibold">
         Bee-Climate Correlations ({from}-{to})
       </h2>
@@ -124,8 +124,6 @@ export default function CorrelationSummary({ from = 2000, to = 2020 }) {
           xaxis: { title: xLabel },
           yaxis: { title: yLabel },
           hovermode: 'closest',
-          margin: { l: 80, r: 40, b: 80, t: 80 },
-          height: 500
         }}
         style={{ width: '100%' }}
         config={{ responsive: true }}
