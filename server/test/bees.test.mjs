@@ -107,5 +107,17 @@ describe('Bees route validation tests', () => {
     expect(res.body).to.be.an('object');
     expect(findStub.calledWith({ province: 'Test'})).to.be.false;
   });
- 
+
+  it('should return a list of metrics', async () => {
+    const findOneStub = sinon.stub(db, 'findOne').resolves({ colonyCount: 100, production: 200 });
+
+    const res = await request(app).get('/metrics');
+  
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    expect(res.body).to.deep.equal(['colonyCount', 'production']);
+  
+    findOneStub.restore();
+  });
+  
 });
