@@ -4,10 +4,10 @@
   "description": "Team: David, Dmytro and Elias",
   "main": "index.js",
   "scripts": {
-    "test": "mocha --timeout 10000 \"server/test/*.test.mjs\"",
+    "test": "cd server && npm run test",
     "start": "cd server && node bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "seed": "node server/utils/populateDB.js"
+    "seed": "cd server && node ./utils/populateDB.js"
   },
   "repository": {
     "type": "git",
@@ -19,12 +19,6 @@
     "url": "https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias/issues"
   },
   "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias#readme",
-  "dependencies": {
-    "mocha": "^11.7.4",
-    "mongodb": "^6.20.0",
-    "swagger-jsdoc": "5.0.1",
-    "swagger-ui-express": "^5.0.1"
-  },
   "devDependencies": {
     "eslint": "^9.39.1"
   }
