@@ -32,7 +32,7 @@ You can do api requests from your browser to the routes:
 -       (optional) province="Province Name"
 -       (optional) metric="Metric 1, Metric 2, etc."
 There is also the swagger documentation that can be found in:
-- /api/docs
+- /docs
 The app will be available in localhost:3000
 
 ## Attributions

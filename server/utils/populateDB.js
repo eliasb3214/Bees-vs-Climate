@@ -21,7 +21,7 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
       await db.PopulateDB(beeResults, 'bees', process.env.DB_NAME);
 
       const climateResults = await seedClimateData(climatePath, climateData, climateMetadata);
-      await db.PopulateDB(climateResults, 'climate', process.env.DB_NAME);
+      await db.PopulateDB(climateResults, 'climateData', process.env.DB_NAME);
 
     } catch (err) {
       console.error(err);
