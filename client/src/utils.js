@@ -36,7 +36,7 @@ export async function getBees(year, province) {
 }
 
 export async function getClimate(province, metric) {
-  let url = '/api/climate-summary';
+  let url = '/api/climate';
   if (province && metric) {
     url += `?province=${province}&metric=${metric}`;
   } else if (province) {

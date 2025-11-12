@@ -1,12 +1,13 @@
 import './App.css';
-import Map from './components/MapWrapper.jsx';
+import MapWrapper from './components/MapWrapper';
+import TrendGraph from './components/TrendGraphView';
 
 export default function App() {
-
   return (
     <div>
-      <h1>Bee Production vs Climate</h1>
-      <Map />
+      <h1>Climate Summary</h1>
+      <MapWrapper/>
+      <TrendGraph/>
     </div>
   );
 }
