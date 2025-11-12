@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Plot from 'react-plotly.js';
 import { getBeeSummary, processClimateData } from '../utils.js';
 
-export default function CorrelationSummary({ from = 2000, to = 2020 }) {
+export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
 
   const [xVar, setXVar] = useState('avgTemp');

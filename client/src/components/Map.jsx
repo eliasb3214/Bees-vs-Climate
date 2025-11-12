@@ -41,7 +41,7 @@ export default function Map({ rows = [] }) {
     plot_bgcolor: 'rgba(0,0,0,0)',
     geo: {
       scope: 'north america',
-      projection: { type: 'mercator' },
+      projection: { type: 'natural earth' },
       fitbounds: hasData ? 'locations' : false,
       bgcolor: 'rgba(0,0,0,0)'
     },
