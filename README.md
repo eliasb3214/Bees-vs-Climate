@@ -17,10 +17,11 @@ Uses open datasets from:
 - Attribution must be provided for all data sources and libraries used.
 
 ## Setup
-For this project to work you need to make a .env in the server directory with:
+For this project to work you need to make a .env in the server directory and the repo root with:
 ATLAS_URI variable with mongodb atlas connection string
 DB_NAME variable with the name of your database in your cluster
 (The collection names are hardcoded)
+Run node server/utils/populateDB.js to seed the DB.
 In the server directory, run npm install. Do the same in the client directory.
 Go back to client and run npm run build
 Then go back to root and run npm start
