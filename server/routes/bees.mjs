@@ -24,7 +24,7 @@ bees.use(async (req, res, next) => {
 
 /**
  * @swagger
- * /bees:
+ * /api/bees:
  *   get:
  *     summary: Get bee data filtered by year, province, or metric
  *     tags: [Bees]
@@ -118,7 +118,7 @@ bees.get('/', async (req, res) => {
 
 /**
  * @swagger
- * /bees/metrics:
+ * /api/bees/metrics:
  *   get:
  *     summary: Get list of available metric fields
  *     tags: [Bees]
@@ -147,7 +147,7 @@ bees.get('/metrics', async (req, res) => {
 
 /**
  * @swagger
- * /bees/locations:
+ * /api/bees/locations:
  *   get:
  *     summary: Get a list of available provinces
  *     tags: [Bees]

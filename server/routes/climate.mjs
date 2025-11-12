@@ -20,7 +20,7 @@ climate.use(async (req, res, next) => {
 
 /**
  * @swagger
- * /climate:
+ * /api/climate:
  *   get:
  *     summary: Get climate data filtered by province, metric, or location
  *     tags: [Climate]
@@ -94,7 +94,7 @@ climate.get('/', async (req, res) => {
 
 /**
  * @swagger
- * /climate/metrics:
+ * /api/climate/metrics:
  *   get:
  *     summary: Get list of available top-level metric groups
  *     tags: [Climate]
@@ -135,7 +135,7 @@ climate.get('/metrics', async (req, res) => {
 
 /**
  * @swagger
- * /climate/metrics/{topMetric}:
+ * /api/climate/metrics/{topMetric}:
  *   get:
  *     summary: Get list of sub-metrics under a given top-level metric
  *     tags: [Climate]
@@ -182,7 +182,7 @@ climate.get('/metrics/:topMetric', async (req, res) => {
 
 /**
  * @swagger
- * /climate/locations:
+ * /api/climate/locations:
  *   get:
  *     summary: Get list of unique climate station locations
  *     tags: [Climate]
