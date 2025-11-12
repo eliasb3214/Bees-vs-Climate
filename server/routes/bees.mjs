@@ -118,7 +118,7 @@ bees.get('/', async (req, res) => {
 
 /**
  * @swagger
- * /summary:
+ * /api/bees/summary:
  *   get:
  *     summary: Get bee production summary by province
  *     description: Returns total honey production, average colonies, 
