@@ -50,7 +50,7 @@ export default function DataSelector({ onSelectionChange }) {
   return (
     <div className="data-selector">
       <select value={dataset} onChange={onDataSetChange}>
-        <option value="">Select DataSet</option>
+        <option value="" disabled={dataset !== ''}>Select DataSet</option>
         <option value="climate">Climate</option>
         <option value="bees">Bees</option>
       </select>
