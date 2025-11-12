@@ -116,6 +116,66 @@ bees.get('/', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /summary:
+ *   get:
+ *     summary: Get bee production summary by province
+ *     description: Returns total honey production, average colonies, 
+ *                  and average yield per colony for each province, filtered by year range.
+ *     tags:
+ *       - Bees
+ *     parameters:
+ *       - in: query
+ *         name: from
+ *         schema:
+ *           type: integer
+ *           example: 2015
+ *         required: true
+ *         description: Start year for filtering the data.
+ *       - in: query
+ *         name: to
+ *         schema:
+ *           type: integer
+ *           example: 2020
+ *         required: true
+ *         description: End year for filtering the data.
+ *     responses:
+ *       200:
+ *         description: Summary data for provinces
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   province:
+ *                     type: string
+ *                     example: Ontario
+ *                   totalHoneyProduction:
+ *                     type: number
+ *                     example: 12345.67
+ *                   avgColonies:
+ *                     type: number
+ *                     example: 234.56
+ *                   avgYieldPerColony:
+ *                     type: number
+ *                     example: 52.34
+ *       500:
+ *         description: Failed to compute bee metrics
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Failed to compute bee metrics
+ *                 details:
+ *                   type: string
+ *                   example: Error details message
+ */
 bees.get('/summary', async (req, res) => {
   try {
     const { from, to } = req.query;
@@ -149,7 +209,6 @@ bees.get('/summary', async (req, res) => {
       grouped[prov].count += 1;
     });
 
-    // --- Compute final metrics ---
     const results = Object.entries(grouped).map(([province, data]) => {
       // get the average of colonies and yield per year
       const avgColonies = data.totalColonies / data.count;
