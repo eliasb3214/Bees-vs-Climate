@@ -2,7 +2,7 @@
 Team: David, Dmytro and Elias
 
 ## Description
-Web project that visualizes relationships between bee populations and Canadian climate change patterns.  
+Web project that visualizes relationships between bee populations and Canadian climate change patterns. The goal is to help users understand how climate factors such as temperature and precipitation impact honey production across Canada. Users can explore trends in honey production alongside climate variables such as temperature and precipitation. The project supports interactive charts and maps to explore trends, identify correlations, and compare regions over time.
 Uses open datasets from:
 - [Table 32-10-0353-01  Production and value of honey – Statistics Canada](https://doi.org/10.25318/3210035301-eng)
 - [Climate Normals (1991–2020) – Environment and Climate Change Canada](https://climate.weather.gc.ca/climate_normals/index_e.html)
