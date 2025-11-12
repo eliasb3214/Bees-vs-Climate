@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import Plot from 'react-plotly.js';
 
 export default function TrendGraph({ chartData, metricName = 'Data', dataset }) {
@@ -41,12 +40,6 @@ export default function TrendGraph({ chartData, metricName = 'Data', dataset }) 
         layout={layout}
         style={{ width: '100%', height: '100%' }} 
       />
-=======
-export default function TrendGraph({ data }){
-  return(
-    <div>
-      <p>data</p>
->>>>>>> d63f800 (add trend graph component)
     </div>
   );
 }

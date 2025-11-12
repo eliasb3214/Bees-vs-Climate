@@ -35,7 +35,9 @@ export default function Map({ rows = [] }) {
       xanchor: 'right',
       font: { size: 20, color: 'blue' }
     },
+    // eslint-disable-next-line camelcase
     paper_bgcolor: 'rgba(0,0,0,0)',
+    // eslint-disable-next-line camelcase
     plot_bgcolor: 'rgba(0,0,0,0)',
     geo: {
       scope: 'north america',
