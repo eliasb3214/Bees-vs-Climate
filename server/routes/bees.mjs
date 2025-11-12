@@ -116,6 +116,59 @@ bees.get('/', async (req, res) => {
   }
 });
 
+bees.get('/summary', async (req, res) => {
+  try {
+    const { from, to } = req.query;
+    const fromYear = parseInt(from);
+    const toYear = parseInt(to);
+
+    // fetch all rows
+    const rows = await db.find({});
+
+    // filter by year and remove canada
+    const filteredRows = rows.filter(
+      r =>
+        Number.isFinite(r.year) &&
+        r.year >= fromYear &&
+        r.year <= toYear &&
+        r.province !== 'Canada'
+    );
+
+    // group rows by province
+    const grouped = {};
+    filteredRows.forEach(r => {
+      const prov = r.province;
+      // add the province if it isn't in the dict yet
+      if (!grouped[prov]) {
+        grouped[prov] = { totalHoney: 0, totalColonies: 0, yields: [], count: 0 };
+      }
+      // add necessary fields to the item in the dictionary
+      grouped[prov].totalHoney += r.production;
+      grouped[prov].totalColonies += r.colonyCount;
+      if (r.colonyCount > 0) grouped[prov].yields.push(r.production / r.colonyCount);
+      grouped[prov].count += 1;
+    });
+
+    // --- Compute final metrics ---
+    const results = Object.entries(grouped).map(([province, data]) => {
+      // get the average of colonies and yield per year
+      const avgColonies = data.totalColonies / data.count;
+      const avgYieldPerColony = data.yields.reduce((a, b) => a + b, 0) / data.yields.length;
+      // Math.round to round numbers to two decimals
+      return {
+        province,
+        totalHoneyProduction: Math.round(data.totalHoney * 100) / 100,
+        avgColonies: Math.round(avgColonies * 100) / 100,
+        avgYieldPerColony: Math.round(avgYieldPerColony * 100) / 100
+      };
+    });
+
+    res.json(results);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to compute bee metrics', details: err.message });
+  }
+});
+
 /**
  * @swagger
  * /api/bees/summary:
