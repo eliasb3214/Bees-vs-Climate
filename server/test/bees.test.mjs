@@ -120,4 +120,20 @@ describe('Bees route validation tests', () => {
     findOneStub.restore();
   });
   
+  it('should return a list of provinces', async () => {
+    const findStub = sinon.stub(db, 'find').resolves([
+      { province: 'Ontario' },
+      { province: 'Quebec' },
+      { province: 'Ontario' }
+    ]);
+  
+    const res = await request(app).get('/locations');
+  
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    expect(res.body).to.have.members(['Ontario', 'Quebec']);
+  
+    findStub.restore();
+  });
+
 });
