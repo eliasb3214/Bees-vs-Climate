@@ -17,13 +17,13 @@ Uses open datasets from:
 - Attribution must be provided for all data sources and libraries used.
 
 ## Setup
-For this project to work you need to make a .env in the root with:
+For this project to work you need to make a .env in the server directory with:
 ATLAS_URI variable with mongodb atlas connection string
 DB_NAME variable with the name of your database in your cluster
 (The collection names are hardcoded)
-Go to client and run npm run build
-Then you need to go back to root and run npm start
-(This will start the server, which currently does not serve react yet)
+In the server directory, run npm install. Do the same in the client directory.
+Go back to client and run npm run build
+Then go back to root and run npm start
 You can do api requests from your browser to the routes:
 - /api/bees
 -       (optional) province="Province Name"
@@ -31,6 +31,8 @@ You can do api requests from your browser to the routes:
 - /api/climate-summary
 -       (optional) province="Province Name"
 -       (optional) metric="Metric 1, Metric 2, etc."
+There is also the swagger documentation that can be found in:
+- /api/docs
 The app will be available in localhost:3000
 
 ## Attributions
