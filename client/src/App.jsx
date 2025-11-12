@@ -1,6 +1,6 @@
 import './App.css';
-import TrendGraph from './components/TrendGraphView';
 import MapWrapper from './components/MapWrapper';
+import TrendGraph from './components/TrendGraphView';
 
 export default function App() {
   return (
