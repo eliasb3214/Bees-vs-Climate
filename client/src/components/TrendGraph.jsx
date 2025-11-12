@@ -24,6 +24,7 @@ export default function TrendGraph({ chartData, metricName = 'Data', dataset }) 
       type: 'scatter',
       mode: 'lines+markers',
       name: metricName,
+      marker:{color: 'LightGreen'}
     }
   ];
 

@@ -12,7 +12,7 @@ export default function App() {
         <strong>Bees vs Climate</strong> explores how Canada&apos;s changing climate 
         is impacting one of our planet&apos;s most essential pollinators: the honeybee.
         Using real data from <em>Statistics Canada</em> and 
-        <em>Environment and Climate Change Canada</em>, 
+        <em> Environment and Climate Change Canada</em>, 
         this site visualizes how honeybee populations 
         have shifted alongside long-term temperature and precipitation trends. 
         Explore interactive maps and charts to see how provinces differ, 

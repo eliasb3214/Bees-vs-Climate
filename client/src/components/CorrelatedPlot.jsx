@@ -113,6 +113,7 @@ export default function CorrelationSummary({ from = 2000, to = 2020 }) {
             y: data.map(d => d[yVar]),
             text: data.map(d => d.province),
             mode: 'markers+text',
+            marker:{color: 'LightGreen'},
             type: 'scatter',
             textposition: 'top center',
             hovertemplate:

@@ -20,8 +20,8 @@ export default function Map({ rows = [] }) {
     z,
     customdata,
     hovertemplate,
-    colorscale: 'Blues',
-    marker: { line: { width: 0.7, color: 'red' } },
+    colorscale: 'Viridis',
+    marker: { line: { width: 0.7, color: 'orange' } },
     showscale: true,
     colorbar: { title: 'kg per colony' },
     zmin: hasData ? Math.min(...nums) : undefined,
@@ -33,7 +33,7 @@ export default function Map({ rows = [] }) {
       text: 'Yield per Colony (kg)',
       x: 1,
       xanchor: 'right',
-      font: { size: 20, color: 'blue' }
+      font: { size: 20, color: 'orange' }
     },
     // eslint-disable-next-line camelcase
     paper_bgcolor: 'rgba(0,0,0,0)',
