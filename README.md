@@ -7,6 +7,10 @@ Uses open datasets from:
 - [Table 32-10-0353-01  Production and value of honey – Statistics Canada](https://doi.org/10.25318/3210035301-eng)
 - [Climate Normals (1991–2020) – Environment and Climate Change Canada](https://climate.weather.gc.ca/climate_normals/index_e.html)
 
+![](images/image.png)
+![](images/mobiletrendgraph.png)
+![](images/correlations.png)
+
 ## Requirements
 - Must use at least two REST API endpoints. 
 - Must display at least one client-side visualization (map or chart) accompanied by a “story” explaining what the viz is about. There will be at least 2 ways to navigate or choose aspects of the visualization, and there will be a way to provide additional details about some items in the visualization.
