@@ -7,8 +7,8 @@ import { seedClimateData } from './seed.js';
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
   process.loadEnvFile();
 
-  const beeFilePath = 'server/utils/beeData/32100353.csv';
-  const climatePath = 'server/utils/climateData';
+  const beeFilePath = './utils/beeData/32100353.csv';
+  const climatePath = './utils/climateData';
   const climateData = '1991-2020_Canadian_Climate_Normals_CANADA_Data.csv';
   const climateMetadata = '1991_2020_Canadian_Climate_Normals_CANADA_station_inventory.csv';
 
