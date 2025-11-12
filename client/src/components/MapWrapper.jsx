@@ -8,7 +8,7 @@ export default function MapWrapper() {
   const [year, setYear] = useState(2020);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(null);
-  const MIN_YEAR = 1991;
+  const MIN_YEAR = 1924;
   const MAX_YEAR = 2024;
   
   useEffect(() => {
