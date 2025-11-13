@@ -18,10 +18,6 @@ export default function TrendGraphView(props){
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    console.log(dataset);
-    console.log(metric);
-    console.log(subMetric);
-    console.log(location);
     if (!(dataset && metric && subMetric && location)) {
       return;
     }
