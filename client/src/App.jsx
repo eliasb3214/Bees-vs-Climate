@@ -1,8 +1,7 @@
 /* eslint-disable @stylistic/max-len */
 import './App.css';
 import CorrelationSummary from './components/CorrelatedPlot';
-import MapWrapper from './components/MapWrapper';
-import TrendGraph from './components/TrendGraphView';
+import MapAndTrend from './components/MapAndTrend';
 
 export default function App() {
   return (
@@ -19,18 +18,7 @@ export default function App() {
         watch colony numbers change over time, 
         and discover how climate patterns may be reshaping ecosystems one hive at a time.
       </p>
-      <MapWrapper/>
-      <p>
-        While Canada&apos;s overall honey production has increased in recent years, the 
-        yield per colony tells a different story. 
-        Provinces that are traditionally strong honey producers, such as 
-        <strong> Alberta</strong>, <strong>Manitoba</strong>, and <strong>Saskatchewan</strong>, 
-        have shown more consistent growth, while regions like <strong>Ontario</strong> and 
-        <strong> Quebec</strong> have experienced greater variability in yield. 
-        The following visualizations help paint a broader picture of how environmental 
-        factors may be influencing these trends.
-      </p>
-      <TrendGraph/>
+      <MapAndTrend/>
       <p>
         In other words, increases in the <strong>number of colonies </strong> 
         don&apos;t always translate into an equal increase in <strong>production</strong>. 
