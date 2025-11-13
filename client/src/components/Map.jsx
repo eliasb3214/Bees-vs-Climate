@@ -3,7 +3,7 @@ import canadaGeo from '../assets/canada_provinces.geo.json';
 import { toPlotlyChoropleth } from '../utils.js';
 import { useMemo } from 'react';
 
-export default function Map({ rows = [] }) {
+export default function Map({ rows = [], setSelection}) {
   const { locations, z, customdata, hovertemplate } = useMemo(
     () => toPlotlyChoropleth(rows),
     [rows]
@@ -54,6 +54,7 @@ export default function Map({ rows = [] }) {
       layout={layout}
       config={{ displayModeBar: false }}
       style={{ width: '100%', height: 600 }}
+      onClick={ () => setSelection({dataset: 'bees', metric:'production', subMetric:'production', location:'Canada'})}
     />
   );
 }

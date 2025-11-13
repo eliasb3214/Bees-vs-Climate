@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import TrendGraph from './TrendGraph';
 import DataSelector from './DataSelector';
 
-export default function TrendGraphView(){
-  const [selection, setSelection] = useState(null);
+export default function TrendGraphView({selection, setSelection}){
   const [chartData, setChartData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
 
