@@ -54,7 +54,11 @@ export default function Map({ rows = [], setSelection}) {
       layout={layout}
       config={{ displayModeBar: false }}
       style={{ width: '100%', height: 600 }}
-      onClick={ () => setSelection({dataset: 'bees', metric:'production', subMetric:'production', location:'Canada'})}
+      onClick={ () => 
+        setSelection({dataset: 'bees',
+          metric:'production',
+          subMetric:'production',
+          location:'Canada'})}
     />
   );
 }
