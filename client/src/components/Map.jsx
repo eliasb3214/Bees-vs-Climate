@@ -59,8 +59,6 @@ export default function Map({ rows = [], setChoices}) {
           event.points[0].customdata[0]);
         const trend = document.getElementById('TrendGraph');
         trend.scrollIntoView( { behavior: 'smooth', block: 'start' });
-      } }
-      //elias change the 'canada' here do not change the other props^^^
-    />
+      } }/>
   );
 }
