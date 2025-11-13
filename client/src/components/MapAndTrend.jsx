@@ -9,12 +9,10 @@ export default function MapAndTrend(){
   const [location, setLocation] = useState('');
 
   const setChoices = function(dataset, metric, subMetric, location){
-    console.log(location);
     setLocation(location);
     setMetric(metric);
     setSubMetric(subMetric);
     setDataset(dataset);
-    console.log('set everything');
   };
 
   return(
@@ -30,15 +28,17 @@ export default function MapAndTrend(){
         The following visualizations help paint a broader picture of how environmental 
         factors may be influencing these trends.
       </p>
-      <TrendGraphView 
-        dataset={dataset}
-        setDataset={setDataset}
-        location={location}
-        setLocation={setLocation}
-        setMetric={setMetric}
-        metric={metric}
-        subMetric={subMetric}
-        setSubMetric={setSubMetric}/>
+      <div id="TrendGraph">
+        <TrendGraphView 
+          dataset={dataset}
+          setDataset={setDataset}
+          location={location}
+          setLocation={setLocation}
+          setMetric={setMetric}
+          metric={metric}
+          subMetric={subMetric}
+          setSubMetric={setSubMetric}/>
+      </div>
     </div>
   );
 }
