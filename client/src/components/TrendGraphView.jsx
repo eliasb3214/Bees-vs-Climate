@@ -22,6 +22,7 @@ export default function TrendGraphView(props){
       return;
     }
     const fetchData = async () => {
+      console.log(dataset, metric, subMetric, location);
       setIsLoading(true);
       try {
         const queryParam = dataset === 'bees' ? `province=${location}` : `location=${location}`;
@@ -54,7 +55,7 @@ export default function TrendGraphView(props){
       <DataSelector 
         dataset={dataset}
         setDataset={setDataset}
-        locatino={location}
+        location={location}
         setLocation={setLocation}
         setMetric={setMetric}
         metric={metric}
