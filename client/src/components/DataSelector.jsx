@@ -1,11 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState} from 'react';
 import Selector from './Selector';
 
-export default function DataSelector({ onSelectionChange }) {
-  const [dataset, setDataset] = useState('');
-  const [metric, setMetric] = useState('');
-  const [subMetric, setSubMetric] = useState('');
-  const [location, setLocation] = useState('');
+export default function DataSelector(props) {
+  const { 
+    metric,
+    setMetric,
+    subMetric, 
+    setSubMetric, 
+    location, 
+    setLocation, 
+    dataset, 
+    setDataset} = props;
 
   const [metricsList, setMetricsList] = useState([]);
   const [subMetricsList, setSubMetricsList] = useState([]);
@@ -41,11 +46,6 @@ export default function DataSelector({ onSelectionChange }) {
     }
   }
 
-  useEffect(() => {
-    if (dataset && metric && subMetric && location) {
-      onSelectionChange({ dataset, metric, subMetric, location });
-    }
-  }, [dataset, metric, subMetric, location, onSelectionChange]);
 
   return (
     <div className="data-selector">

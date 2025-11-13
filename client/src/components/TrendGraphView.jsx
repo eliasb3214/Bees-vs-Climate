@@ -2,14 +2,29 @@ import { useState, useEffect } from 'react';
 import TrendGraph from './TrendGraph';
 import DataSelector from './DataSelector';
 
-export default function TrendGraphView({selection, setSelection}){
+export default function TrendGraphView(props){
+
+  const { 
+    metric,
+    setMetric,
+    subMetric, 
+    setSubMetric, 
+    location, 
+    setLocation, 
+    dataset, 
+    setDataset} = props;
+
   const [chartData, setChartData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    if (!selection) return;
-    const { dataset, metric, subMetric, location } = selection;
-
+    console.log(dataset);
+    console.log(metric);
+    console.log(subMetric);
+    console.log(location);
+    if (!(dataset && metric && subMetric && location)) {
+      return;
+    }
     const fetchData = async () => {
       setIsLoading(true);
       try {
@@ -36,16 +51,24 @@ export default function TrendGraphView({selection, setSelection}){
     };
 
     fetchData();
-  }, [selection]);
+  }, [dataset, metric, subMetric, location]);
 
   return (
     <div>
-      <DataSelector onSelectionChange={setSelection} />
+      <DataSelector 
+        dataset={dataset}
+        setDataset={setDataset}
+        locatino={location}
+        setLocation={setLocation}
+        setMetric={setMetric}
+        metric={metric}
+        subMetric={subMetric}
+        setSubMetric={setSubMetric}/>
       {isLoading && <p>Loading...</p>}
       <TrendGraph
         chartData={chartData}
-        metricName={selection?.subMetric}
-        dataset={selection?.dataset}
+        metricName={subMetric}
+        dataset={dataset}
       />
     </div>
   );

@@ -3,10 +3,23 @@ import TrendGraphView from './TrendGraphView';
 import { useState } from 'react';
 
 export default function MapAndTrend(){
-  const [selection, setSelection] = useState(null);
+  const [dataset, setDataset] = useState('');
+  const [metric, setMetric] = useState('');
+  const [subMetric, setSubMetric] = useState('');
+  const [location, setLocation] = useState('');
+
+  const setChoices = function(dataset, metric, subMetric, location){
+    console.log(location);
+    setLocation(location);
+    setMetric(metric);
+    setSubMetric(subMetric);
+    setDataset(dataset);
+    console.log('set everything');
+  };
+
   return(
     <div>
-      <MapWrapper setSelection={setSelection}/>
+      <MapWrapper setChoices={setChoices}/>
       <p>
         While Canada&apos;s overall honey production has increased in recent years, the 
         yield per colony tells a different story. 
@@ -17,7 +30,15 @@ export default function MapAndTrend(){
         The following visualizations help paint a broader picture of how environmental 
         factors may be influencing these trends.
       </p>
-      <TrendGraphView selection={selection} setSelection={setSelection}/>
+      <TrendGraphView 
+        dataset={dataset}
+        setDataset={setDataset}
+        location={location}
+        setLocation={setLocation}
+        setMetric={setMetric}
+        metric={metric}
+        subMetric={subMetric}
+        setSubMetric={setSubMetric}/>
     </div>
   );
 }

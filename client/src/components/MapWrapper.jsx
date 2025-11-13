@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import ClotlyMap from './Map.jsx';
 import { load } from '../utils.js';
 
-export default function MapWrapper({ setSelection }) {
+export default function MapWrapper({ setChoices }) {
   const [rows, setRows] = useState([]);
   const [uiYear, setUiYear] = useState(2020);
   const [year, setYear] = useState(2020);
@@ -37,7 +37,7 @@ export default function MapWrapper({ setSelection }) {
       {err && <p style={{ color: 'red' }}>{err}</p>}
       <div>
         {loading && <p style={{ textAlign: 'center', fontWeight: 'bold'}}>Loading…</p>}
-        {rows.length > 0 && <ClotlyMap rows={rows} setSelection={setSelection}/>}
+        {rows.length > 0 && <ClotlyMap rows={rows} setChoices={setChoices}/>}
       </div>
       <input
         type="range"
