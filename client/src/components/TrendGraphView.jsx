@@ -16,6 +16,7 @@ export default function TrendGraphView(props){
 
   const [chartData, setChartData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [fetchError, setFetchError] = useState('');
 
   useEffect(() => {
     if (!(dataset && metric && subMetric && location)) {
@@ -23,6 +24,7 @@ export default function TrendGraphView(props){
     }
     const fetchData = async () => {
       setIsLoading(true);
+      setFetchError('');
       try {
         const queryParam = dataset === 'bees' ? `province=${location}` : `location=${location}`;
         const res = await fetch(`/api/${dataset}?metric=${metric}&${queryParam}`);
@@ -40,6 +42,7 @@ export default function TrendGraphView(props){
         }
       } catch (err) {
         console.error(err);
+        setFetchError(err.message);
         setChartData({});
       } finally {
         setIsLoading(false);
@@ -52,6 +55,7 @@ export default function TrendGraphView(props){
   return (
     <div>
       <DataSelector 
+        setError={setFetchError}
         dataset={dataset}
         setDataset={setDataset}
         location={location}
@@ -59,7 +63,8 @@ export default function TrendGraphView(props){
         setMetric={setMetric}
         metric={metric}
         subMetric={subMetric}
-        setSubMetric={setSubMetric}/>
+        setSubMetric={setSubMetric}/> 
+      {fetchError && <p style={{ color: 'red' }}>{fetchError}</p>}
       {isLoading && <p>Loading...</p>}
       <TrendGraph
         chartData={chartData}

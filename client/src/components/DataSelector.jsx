@@ -3,6 +3,7 @@ import Selector from './Selector';
 
 export default function DataSelector(props) {
   const { 
+    setError,
     metric,
     setMetric,
     subMetric, 
@@ -23,24 +24,43 @@ export default function DataSelector(props) {
     if (!dataset) return;
 
     async function onDataSetChange(){
-      const metricsRes = await fetch(`/api/${dataset}/metrics`);
-      setMetricsList(await metricsRes.json());
+      try {
+        const metricsRes = await fetch(`/api/${dataset}/metrics`);
+        setMetricsList(await metricsRes.json());
+      } catch (err) {
+        console.error(err);
+        setError(err.message);
+        setMetricsList([]);
+      }
       
-      const locationsRes = await fetch(`/api/${dataset}/locations`);
-      setLocationsList(await locationsRes.json());
+      try {
+        const locationsRes = await fetch(`/api/${dataset}/locations`);
+        setLocationsList(await locationsRes.json());
+      } catch (err) {
+        console.error(err);
+        setError(err.message);
+        setLocationsList([]);
+      }
     }
     onDataSetChange();
-  }, [dataset]);
+  }, [dataset, setError]);
 
   useEffect(() => {
     if (!metric) return;
     async function onMetricChange(){
       if (dataset === 'climate') {
         const fetchSubMetrics = async () => {
-          const res = await fetch(`/api/${dataset}/metrics/${metric}`);
-          const data = await res.json();
-          setSubMetricsList(data);
-          setSubMetric('');
+          try {
+            const res = await fetch(`/api/${dataset}/metrics/${metric}`);
+            const data = await res.json();
+            setSubMetricsList(data);
+            setSubMetric('');
+          } catch (err) {
+            console.error(err);
+            setError(err.message);
+            setSubMetricsList([]);
+            setSubMetric('');
+          }
         };
         fetchSubMetrics();
       } else {
