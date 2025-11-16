@@ -51,6 +51,22 @@ export async function getClimate(province, metric) {
   return res.json();
 }
 
+export async function getMap(year, province) {
+  let url = '/api/map';
+  if (year && province) { 
+    url += `?year=${year}&province=${province}`; 
+  } else if (year) { 
+    url += `?year=${year}`; 
+  } else if (province) { 
+    url += `?province=${province}`; 
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('Failed to fetch map data');
+  }
+  return response.json();
+}
+
 export function toPlotlyChoropleth(rows = []) {
   const locations = rows.map(row => row.province);
   const z = rows.map(r => r.yield);

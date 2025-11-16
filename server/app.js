@@ -1,6 +1,7 @@
 import express from 'express';
 import { bees } from './routes/bees.mjs';
 import { climate } from './routes/climate.mjs';
+import { map } from './routes/map.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import swaggerJsdoc from 'swagger-jsdoc';
@@ -26,6 +27,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '../client/dist')));
 app.use('/api/bees', bees);
 app.use('/api/climate', climate);
+app.use('/api/map', map);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Page not found' });

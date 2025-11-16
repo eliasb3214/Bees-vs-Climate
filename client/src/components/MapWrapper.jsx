@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import ClotlyMap from './Map.jsx';
-import { load } from '../utils.js';
+import { getMap } from '../utils.js';
 
 export default function MapWrapper({ setChoices }) {
   const [rows, setRows] = useState([]);
@@ -16,7 +16,7 @@ export default function MapWrapper({ setChoices }) {
       try {
         setLoading(true);
         setErr(null);
-        const data = await load(year);
+        const data = await getMap(year);
         setRows(data);
       } catch (e) {
         setErr(e.message || 'Load failed');
