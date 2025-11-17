@@ -51,7 +51,7 @@ map.get('/', async (req, res) => {
         error: 'Year must be between 1924 and 2024' 
       });
     }
-    if (!Number.isInteger(parseInt(year))) {
+    if (!Number.isInteger(parseInt(year)) && !(year === undefined)) {
       return res.status(400).json({ 
         error: 'Year must be an integer' 
       });

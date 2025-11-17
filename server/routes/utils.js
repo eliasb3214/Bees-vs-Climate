@@ -54,6 +54,7 @@ export async function processClimateData(climates = []) {
   const climateByProv = new Map();
   for (const climate of climates) {
     const provName = toName(climate.province);
+    if (!provName) continue;
     // Need to account for encoding glitch
     const tempSeries =
       climate?.Temperature?.['Daily Average (Â°C)'] ??
