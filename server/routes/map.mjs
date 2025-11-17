@@ -14,7 +14,7 @@ export const map = express.Router();
  *       - in: query
  *         name: year
  *         schema:
- *           type: string
+ *           type: int
  *         description: Filter results by year
  *       - in: query
  *         name: province
@@ -46,6 +46,16 @@ map.get('/', async (req, res) => {
 
     await db.setCollection('bees');
     const beeFilter = {};
+    if (year < 1924 || year > 2024) {
+      return res.status(400).json({ 
+        error: 'Year must be between 1924 and 2024' 
+      });
+    }
+    if (!Number.isInteger(parseInt(year))) {
+      return res.status(400).json({ 
+        error: 'Year must be an integer' 
+      });
+    }
     if (year) {
       beeFilter.year = parseInt(year);
     }
