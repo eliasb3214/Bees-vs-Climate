@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import Plot from 'react-plotly.js';
 import { getBeeSummary, getAverages } from '../utils.js';
+import Plot from './Plot';
 
 export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);

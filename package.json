@@ -6,7 +6,7 @@
     "bundlesize": [
     {
       "path": "client/dist/assets/*.js",
-      "maxSize": "1600 kB"
+      "maxSize": "600 kB"
     }
   ],
   "scripts": {

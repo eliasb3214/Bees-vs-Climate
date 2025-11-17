@@ -1,4 +1,4 @@
-import Plot from 'react-plotly.js';
+import Plot from './Plot';
 
 export default function TrendGraph({ chartData, metricName = 'Data', dataset }) {
   let entries = Object.entries(chartData);

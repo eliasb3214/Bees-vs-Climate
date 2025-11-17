@@ -1,4 +1,4 @@
-import Plot from 'react-plotly.js';
+import Plot from './Plot';
 import canadaGeo from '../assets/canada_provinces.geo.json';
 import { toPlotlyChoropleth } from '../utils.js';
 import { useMemo } from 'react';
