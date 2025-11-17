@@ -36,30 +36,38 @@ export const map = express.Router();
  *         description: Server error
  */
 map.get('/', async (req, res) => {
-    try {
-        const { year, province } = req.query;
-        const allowed = ['year', 'province'];
-        const invalid = Object.keys(req.query).filter(q => !allowed.includes(q));
-        if (invalid.length > 0) {
-        return res.status(400).json({ error: 'Invalid query parameter(s)' });
-        }
-
-        await db.setCollection('bees');
-        const beeFilter = {};
-        if (year) {
-            beeFilter.year = parseInt(year);
-        }
-        if (province) {
-            beeFilter.province = province;
-        }
-        const bees = await db.find(beeFilter, { projection: { _id: 0, province: 1, year: 1, production: 1, colonyCount: 1 } });
-
-        await db.setCollection('climateData');
-        const climates = await db.find({}, { projection: { _id: 0, province: 1, Temperature: 1, Precipitation: 1 } });
-
-        const map = await load(bees, climates);
-        return res.json(map);
-    } catch(err) {
-        res.status(500).json( { message: 'Failed to compute map', error: err.message});
+  try {
+    const { year, province } = req.query;
+    const allowed = ['year', 'province'];
+    const invalid = Object.keys(req.query).filter(q => !allowed.includes(q));
+    if (invalid.length > 0) {
+      return res.status(400).json({ error: 'Invalid query parameter(s)' });
     }
+
+    await db.setCollection('bees');
+    const beeFilter = {};
+    if (year) {
+      beeFilter.year = parseInt(year);
+    }
+    if (province) {
+      beeFilter.province = province;
+    }
+    const bees = await db.find(
+      beeFilter, 
+      { projection: { 
+        _id: 0, province: 1, year: 1, production: 1, colonyCount: 1 
+      } });
+
+    await db.setCollection('climateData');
+    const climates = await db.find({}, { 
+      projection: { 
+        _id: 0, province: 1, Temperature: 1, Precipitation: 1 
+      } 
+    });
+
+    const map = await load(bees, climates);
+    return res.json(map);
+  } catch(err) {
+    res.status(500).json( { message: 'Failed to compute map', error: err.message});
+  }
 });

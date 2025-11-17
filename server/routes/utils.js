@@ -34,9 +34,9 @@ export function averageByProvince(climateByProv) {
 
 export async function load(bees = [], climates = []) {
   const avgByProv = await processClimateData(climates);
-  const merged = bees
-    .filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0)
-    .map(bee => {
+  const merged = bees.
+    filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0).
+    map(bee => {
       const climate = avgByProv.get(bee.province);
       const yieldPerColony = bee.production / bee.colonyCount;
       return {
