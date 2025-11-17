@@ -7,6 +7,10 @@
     {
       "path": "client/dist/assets/*.js",
       "maxSize": "600 kB"
+    },
+    {
+      "path": "client/dist/assets/*.css",
+      "maxSize": "20 kB"
     }
   ],
   "scripts": {
