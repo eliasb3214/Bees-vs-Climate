@@ -47,16 +47,16 @@ export async function getMap(year, province) {
 }
 
 export async function getAverages() {
-  const url = '/api/map/averages';
+  const url = '/api/climate/averages';
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error('Failed to fetch map data');
   }
-  const json = response.json();
+  const json = await response.json();
   const resultMap = new Map(
     json.map(item => [
-      item.province,
-      { avgTemp: item.avgTemp, avgPrecip: item.avgPrecip }
+      item[0],
+      { avgTemp: item[1].avgTemp, avgPrecip: item[1].avgPrecip }
     ])
   );
   return resultMap;
