@@ -46,6 +46,22 @@ export async function getMap(year, province) {
   return response.json();
 }
 
+export async function getAverages() {
+  const url = '/api/map/averages';
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('Failed to fetch map data');
+  }
+  const json = response.json();
+  const resultMap = new Map(
+    json.map(item => [
+      item.province,
+      { avgTemp: item.avgTemp, avgPrecip: item.avgPrecip }
+    ])
+  );
+  return resultMap;
+}
+ 
 export function toPlotlyChoropleth(rows = []) {
   const locations = rows.map(row => row.province);
   const z = rows.map(r => r.yield);

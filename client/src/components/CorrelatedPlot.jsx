@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import Plot from 'react-plotly.js';
-import { getBeeSummary, getClimate } from '../utils.js';
-import { processClimateData } from '../../../server/routes/utils.js';
+import { getBeeSummary, getAverages } from '../utils.js';
 
 export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
@@ -12,11 +11,10 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   useEffect(() => {
     async function fetchData() {
       try {
-        const climates = await getClimate();
         // fetch both datasets
         const [beeSummary, avgClimateByProv] = await Promise.all([
           getBeeSummary(from, to),
-          processClimateData(climates)
+          getAverages()
         ]);
 
         const merged = [];

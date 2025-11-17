@@ -6,6 +6,7 @@
  */
 
 import { db } from '../db/db.js';
+import { processClimateData } from './utils.js';
 import express from 'express';
 
 export const climate = express.Router();
@@ -211,6 +212,38 @@ climate.get('/locations', async (req, res) => {
   } catch (err) {
     res.status(500).json({
       error: 'Failed to fetch unique location list',
+      details: err.message
+    });
+  }
+});
+
+
+/**
+ * @swagger
+ * /api/climate/averages:
+ *   get:
+ *     summary: Get list of averages for temperature and precipitation per province
+ *     tags: [Climate]
+ *     responses:
+ *       200:
+ *         description: List of averages
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: double
+ *       500:
+ *         description: Server error
+ */
+climate.get('/averages', async (req, res) => {
+  try {
+    const climates = await db.find({});
+    const processed = await processClimateData(climates);
+    return res.json([...processed]);
+  } catch(err) {
+    res.status(500).json( {
+      error: 'Failed to fetch averages',
       details: err.message
     });
   }
