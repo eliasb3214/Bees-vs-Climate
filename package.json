@@ -3,11 +3,18 @@
   "version": "1.0.0",
   "description": "Team: David, Dmytro and Elias",
   "main": "index.js",
+    "bundlesize": [
+    {
+      "path": "client/dist/assets/*.js",
+      "maxSize": "1600 kB"
+    }
+  ],
   "scripts": {
     "test": "cd server && npm run test",
     "start": "cd server && node bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "seed": "cd server && node ./utils/populateDB.js"
+    "seed": "cd server && node ./utils/populateDB.js",
+    "bundlesize": "bundlesize"
   },
   "repository": {
     "type": "git",
@@ -20,6 +27,7 @@
   },
   "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias#readme",
   "devDependencies": {
+    "bundlesize2": "^0.0.35",
     "eslint": "^9.39.1"
   }
 }
