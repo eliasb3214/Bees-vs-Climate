@@ -1,12 +1,39 @@
+<<<<<<< HEAD
 import { useEffect, useState } from 'react';
 import { getBeeSummary, getAverages } from '../utils.js';
 import Plot from './Plot';
+=======
+import { useEffect, useState, useRef } from 'react';
+import Plot from 'react-plotly.js';
+import { getBeeSummary, processClimateData } from '../utils.js';
+>>>>>>> 22a0467 (implement IntersectionObserver)
 
 export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
 
   const [xVar, setXVar] = useState('avgTemp');
   const [yVar, setYVar] = useState('avgYield');
+
+  const containerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { root: null, rootMargin: '250px 0px', threshold: 0.25 }
+    );
+
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     async function fetchData() {
@@ -55,8 +82,8 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
       }
     }
 
-    fetchData();
-  }, [from, to]);
+    if(isVisible) fetchData();
+  }, [from, to, isVisible]);
 
   const xLabels = {
     avgTemp: 'Avg Temperature (°C)',
@@ -74,7 +101,8 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
 
   return (
     <div className="w-full flex flex-col items-center p-4 space-y-6"
-      style={{ minHeight: '500px', width: '100%' }}>
+      style={{ minHeight: '500px', width: '100%' }}
+      ref={containerRef}>
       <h2 className="text-xl font-semibold">
         Bee-Climate Correlations ({from}-{to})
       </h2>
@@ -105,30 +133,31 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
           </select>
         </div>
       </div>
-
-      <Plot
-        data={[
-          {
-            x: data.map(d => d[xVar]),
-            y: data.map(d => d[yVar]),
-            text: data.map(d => d.province),
-            mode: 'markers+text',
-            marker:{color: 'LightGreen'},
-            type: 'scatter',
-            textposition: 'top center',
-            hovertemplate:
-              `<b>%{text}</b><br>${xLabel}: %{x:.2f}<br>${yLabel}: %{y:.2f}<extra></extra>`
-          }
-        ]}
-        layout={{
-          title: `${yLabel} vs ${xLabel}`,
-          xaxis: { title: xLabel },
-          yaxis: { title: yLabel },
-          hovermode: 'closest',
-        }}
-        style={{ width: '100%' }}
-        config={{ responsive: true }}
-      />
+      {isVisible && (
+        <Plot
+          data={[
+            {
+              x: data.map(d => d[xVar]),
+              y: data.map(d => d[yVar]),
+              text: data.map(d => d.province),
+              mode: 'markers+text',
+              marker:{color: 'LightGreen'},
+              type: 'scatter',
+              textposition: 'top center',
+              hovertemplate:
+                `<b>%{text}</b><br>${xLabel}: %{x:.2f}<br>${yLabel}: %{y:.2f}<extra></extra>`
+            }
+          ]}
+          layout={{
+            title: `${yLabel} vs ${xLabel}`,
+            xaxis: { title: xLabel },
+            yaxis: { title: yLabel },
+            hovermode: 'closest',
+          }}
+          style={{ width: '100%' }}
+          config={{ responsive: true }}
+        />
+      )}
     </div>
   );
 }
