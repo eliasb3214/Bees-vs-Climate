@@ -68,11 +68,9 @@ bundlesize:
   script:
     - cd client && npm run build && cd ..
     - npm run bundlesize
-  allow_failure: false
 
 test-server:
   stage: test 
   script:
     - cd server && touch .env
     - npm run test
-  allow_failure: false
