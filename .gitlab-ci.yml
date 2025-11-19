@@ -63,7 +63,7 @@ build-frontend:
       - client/build
 
 bundlesize:
-  stage: tests
+  stage: test
   script:
     - cd client && npm run build && cd ..
     - npm run bundlesize
