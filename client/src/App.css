@@ -32,6 +32,10 @@ h1 {
   font-weight: 700;
 }
 
+.mapWrapper{
+  min-height: 800px;
+}
+
 h2 {
   font-size: 1.8rem;
   color: #e67e22;

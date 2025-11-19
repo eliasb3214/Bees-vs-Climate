@@ -35,7 +35,7 @@ export default function MapWrapper({ setChoices }) {
         <br />
       </label>
       {err && <p style={{ color: 'red' }}>{err}</p>}
-      <div>
+      <div className="mapWrapper">
         {loading && <p style={{ textAlign: 'center', fontWeight: 'bold'}}>Loading…</p>}
         {rows.length > 0 && <ClotlyMap rows={rows} setChoices={setChoices}/>}
       </div>
