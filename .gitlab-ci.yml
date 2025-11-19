@@ -31,7 +31,8 @@ default:
       - client/.npm/
   # run this before every job; will check the cache first
   before_script:
-   - cd server && npm ci --cache .npm --prefer-offline && cd ../client && npm ci --cache .npm --prefer-offline && cd ..
+   - npm ci --cache .npm --prefer-offline
+   - npm ci && cd server && npm ci --cache .npm --prefer-offline && cd ../client && npm ci --cache .npm --prefer-offline && cd ..
 
 # run lint on server js files
 lint-server:
