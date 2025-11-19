@@ -22,7 +22,6 @@ export default function DataSelector(props) {
   //  so I need a way to fetch metadata not depending on how the state was updated
   useEffect( () => {
     if (!dataset) return;
-
     async function onDataSetChange(){
       try {
         const metricsRes = await fetch(`/api/${dataset}/metrics`);

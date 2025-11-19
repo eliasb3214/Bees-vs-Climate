@@ -1,6 +1,6 @@
 import MapWrapper from './MapWrapper';
-import TrendGraphView from './TrendGraphView';
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
+const TrendGraphView = lazy(() => import('./TrendGraphView'));
 
 export default function MapAndTrend(){
   const [dataset, setDataset] = useState('');
@@ -29,15 +29,17 @@ export default function MapAndTrend(){
         factors may be influencing these trends.
       </p>
       <div id="TrendGraph">
-        <TrendGraphView 
-          dataset={dataset}
-          setDataset={setDataset}
-          location={location}
-          setLocation={setLocation}
-          setMetric={setMetric}
-          metric={metric}
-          subMetric={subMetric}
-          setSubMetric={setSubMetric}/>
+        <Suspense fallback={<div>Loading Trend Graph...</div>}>
+          <TrendGraphView 
+            dataset={dataset}
+            setDataset={setDataset}
+            location={location}
+            setLocation={setLocation}
+            setMetric={setMetric}
+            metric={metric}
+            subMetric={subMetric}
+            setSubMetric={setSubMetric}/>
+        </Suspense>
       </div>
     </div>
   );

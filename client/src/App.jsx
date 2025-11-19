@@ -1,6 +1,7 @@
 /* eslint-disable @stylistic/max-len */
 import './App.css';
-import CorrelationSummary from './components/CorrelatedPlot';
+import { lazy, Suspense} from 'react';
+const CorrelationSummary = lazy(() => import('./components/CorrelatedPlot'));
 import MapAndTrend from './components/MapAndTrend';
 
 export default function App() {
@@ -26,7 +27,9 @@ export default function App() {
         particularly weather conditions such as average temperature, 
         rainfall, and seasonal extremes.
       </p>
-      <CorrelationSummary></CorrelationSummary>
+      <Suspense fallback={<div>Loading correlation plot...</div>}>
+        <CorrelationSummary />
+      </Suspense>
       <p>
         The correlation graph highlights how precipitation levels and rising temperatures can 
         significantly affect honey production, and by extension, bee health. 
