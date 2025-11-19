@@ -61,6 +61,14 @@ build-frontend:
     when: on_success
     paths:
       - client/build
+
+bundlesize:
+  stage: tests
+  script:
+    - cd client && npm run build && cd ..
+    - npm run bundlesize
+  allow_failure: false
+
 test-server:
   stage: test 
   script:
