@@ -2,6 +2,13 @@ import { useEffect, useState, useRef } from 'react';
 import { getBeeClimateCorrelation } from '../utils.js';
 import Plot from './Plot';
 
+/**
+ * Shows a bee vs climate correlation scatter plot for a year range.
+ * @param {object} props component inputs
+ * @param {number} [props.from] start year, defaults to 1991
+ * @param {number} [props.to] end year, defaults to 2020
+ * @returns {JSX.Element} correlation summary section
+ */
 export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
   const [xVar, setXVar] = useState('avgTemp');

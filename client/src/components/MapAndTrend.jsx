@@ -2,6 +2,11 @@ import MapWrapper from './MapWrapper';
 import { useState, lazy, Suspense } from 'react';
 const TrendGraphView = lazy(() => import('./TrendGraphView'));
 
+/**
+ * Renders the map view and the trend graph view.
+ * Shares selected dataset, metric, submetric and location between both views.
+ * @returns {JSX.Element} combined map and trend graph section
+ */
 export default function MapAndTrend(){
   const [dataset, setDataset] = useState('');
   const [metric, setMetric] = useState('');

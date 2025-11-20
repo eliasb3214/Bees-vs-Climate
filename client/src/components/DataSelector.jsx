@@ -1,6 +1,20 @@
 import { useState, useEffect } from 'react';
 import Selector from './Selector';
 
+/**
+ * Lets the user pick dataset, metric, submetric and location for trend charts.
+ * @param {object} props component inputs
+ * @param {function(string)} props.setError setter for fetch errors
+ * @param {string} props.metric selected metric
+ * @param {function(string)} props.setMetric setter for metric
+ * @param {string} props.subMetric selected submetric
+ * @param {function(string)} props.setSubMetric setter for submetric
+ * @param {string} props.location selected location
+ * @param {function(string)} props.setLocation setter for location
+ * @param {string} props.dataset selected dataset
+ * @param {function(string)} props.setDataset setter for dataset
+ * @returns {JSX.Element} selector controls
+ */
 export default function DataSelector(props) {
   const { 
     setError,

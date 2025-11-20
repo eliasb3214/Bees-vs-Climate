@@ -3,6 +3,15 @@ import canadaGeo from '../assets/canada_provinces.geo.json';
 import { toPlotlyChoropleth } from '../utils.js';
 import { useMemo } from 'react';
 
+/**
+ * Renders a Plotly choropleth map for yield per colony, average temperature, etc.
+ * @param {Object} props component inputs
+ * @param {Array<Object>} props.rows records for the selected year
+ * @param {function(string,string,string,string)} props.setChoices updates shared metric and province selections
+ * @param {number} props.min lower bound for the color scale
+ * @param {number} props.max upper bound for the color scale
+ * @returns {JSX.Element} a Plotly choropleth map
+ */
 export default function Map({ rows = [], setChoices, min, max}) {
   const { locations, z, customdata, hovertemplate } = useMemo(
     () => toPlotlyChoropleth(rows),

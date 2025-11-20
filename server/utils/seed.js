@@ -6,21 +6,21 @@ const MONTHS = [
 ];
 
 /**
- * Parses a single line
- *
- * @param {string} line
- * @returns {string}
+ * Parses one CSV line into fields.
+ * Removes surrounding quotes and trims whitespace.
+ * @param {string} line raw CSV line
+ * @returns {string[]} parsed fields
  */
 function parseLine(line) {
   return line.split(',').map(x => x.replace(/^"|"$/g, '').trim());
 }
 
 /**
- * Combines metadata and original file and parses them together
- *
- * @param {string} filePath
- * @param {Array} data
- * @returns {Array}
+ * Adds metadata fields to parsed climate station data.
+ * Reads the metadata file and merges selected columns into the data object.
+ * @param {string} filePath path to the metadata CSV
+ * @param {object} data climate data keyed by station name
+ * @returns {Promise<object>} updated data with merged metadata
  */
 async function parseMetaData(filePath, data){
   const raw = await fs.readFile(filePath, 'latin1');
@@ -42,12 +42,11 @@ async function parseMetaData(filePath, data){
 }
 
 /**
- * Combines metadata and original file and parses them together
- *
- * @param {string} filePath full path
- * @param {string} dataFile data file name
- * @param {string} metadata metadata name
- * @returns {Array}
+ * Parses climate normals and station metadata, then merges both into documents.
+ * @param {string} filePath base directory for the files
+ * @param {string} dataFile name of the climate data CSV
+ * @param {string} metadata name of the station metadata CSV
+ * @returns {Promise<Array>} list of climate documents per station
  */
 export async function seedClimateData(filePath, datafile, metadata){
   let data = {};

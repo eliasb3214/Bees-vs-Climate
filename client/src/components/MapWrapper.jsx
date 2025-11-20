@@ -2,6 +2,12 @@ import { useEffect, useState, useRef } from 'react';
 import ClotlyMap from './Map.jsx';
 import { getLimits, getMapAll } from '../utils.js';
 
+/**
+ * Shows a climate map with a year selector and fetches map data when the year changes.
+ * @param {object} props component inputs
+ * @param {function(Array)} props.setChoices setter for selected map details
+ * @returns {JSX.Element} map view with controls
+ */
 export default function MapWrapper({ setChoices }) {
   // store all years' data without re-rendering  const [year, setYear] = useState(2020);
   const allData = useRef({});

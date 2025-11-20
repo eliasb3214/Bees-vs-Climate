@@ -1,5 +1,13 @@
 import Plot from './Plot';
 
+/**
+ * Renders a line chart for climate or bee data.
+ * @param {object} props component inputs
+ * @param {object} props.chartData keyed numeric series
+ * @param {string} props.metricName label for the plotted metric
+ * @param {string} props.dataset data source type
+ * @returns {JSX.Element} trend chart
+ */
 export default function TrendGraph({ chartData, metricName = 'Data', dataset }) {
   let entries = Object.entries(chartData);
   if (dataset === 'climate') {

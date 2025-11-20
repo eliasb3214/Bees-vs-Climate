@@ -2,6 +2,12 @@ import { useState, useEffect } from 'react';
 import TrendGraph from './TrendGraph';
 import DataSelector from './DataSelector';
 
+/**
+ * Renders a trend graph with selectors for dataset, location, metric and submetric.
+ * Fetches data when inputs change.
+ * @param {object} props component state and setters
+ * @returns {JSX.Element} view with selector and graph
+ */
 export default function TrendGraphView(props){
 
   const { 
