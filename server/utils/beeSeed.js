@@ -3,6 +3,12 @@ import { fileURLToPath } from 'url';
 import { db } from '../db/db.js';
 import process from 'node:process';
 
+/**
+ * Parses a file 
+ *
+ * @param {string} filePath 
+ * @returns {Promise<Array>} Array of { province, year, production, colonyCount } objects
+ */
 export async function parseCSV(filePath) {
   const data = await readFile(filePath, 'utf-8');
   //trims 
@@ -15,11 +21,11 @@ export async function parseCSV(filePath) {
   for (let i = 1; i < lines.length; i++) {
     const cols = parseCSVLine(lines[i]);
             
-    // maps each value of the row to it's respective header
+    /* maps each value of the row to it's respective header */
     const row = Object.fromEntries(
       headers.map((h, j) => [h, cols[j]?.trim()])
     );
-    // should be the same for colony and total honey fields
+    /* should be the same for colony and total honey fields */
     const key = `${row['GEO']}-${row['REF_DATE']}`;
 
     if (row['Estimates'] === 'Colonies') {
@@ -38,9 +44,9 @@ export async function parseCSV(filePath) {
   return records;
 }
 
-// this is all because the total honey line has a comma in its title
-// the quotes signify it's not two separate fields
-// I don't know the regex for that so I made a special line parser.
+/* this is all because the total honey line has a comma in its title
+the quotes signify it's not two separate fields
+I don't know the regex for that so I made a special line parser. */
 function parseCSVLine(line) {
   const result = [];
   let current = '';
@@ -51,20 +57,28 @@ function parseCSVLine(line) {
 
     if (char === '"') {
       inQuotes = !inQuotes;
-      // if not in quotes separate fieldss by the comma
+      /* if not in quotes separate fieldss by the comma */
     } else if (char === ',' && !inQuotes) {
       result.push(current);
       current = '';
-      // if in quotes ignore commas/treat them as normal characters
+      /* if in quotes ignore commas/treat them as normal characters */
     } else {
       current += char;
     }
   }
-  // add the last field, since it doesn't have a comma
+  /* add the last field, since it doesn't have a comma */
   result.push(current);
   return result;
 }
 
+/**
+ * Populates the database
+ *
+ * @param {db} db
+ * @param {Array} data Array of objects either bees or climate
+ * @param {string} dbName 
+ * @param {string} collection 
+ */
 async function PopulateDB(db, data, dbName, collection) {
   try {
     await db.connect(dbName);

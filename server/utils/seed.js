@@ -5,10 +5,23 @@ const MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Year'
 ];
 
+/**
+ * Parses a single line
+ *
+ * @param {string} line
+ * @returns {string}
+ */
 function parseLine(line) {
   return line.split(',').map(x => x.replace(/^"|"$/g, '').trim());
 }
 
+/**
+ * Combines metadata and original file and parses them together
+ *
+ * @param {string} filePath
+ * @param {Array} data
+ * @returns {Array}
+ */
 async function parseMetaData(filePath, data){
   const raw = await fs.readFile(filePath, 'latin1');
   const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
@@ -28,6 +41,14 @@ async function parseMetaData(filePath, data){
   return data;
 }
 
+/**
+ * Combines metadata and original file and parses them together
+ *
+ * @param {string} filePath full path
+ * @param {string} dataFile data file name
+ * @param {string} metadata metadata name
+ * @returns {Array}
+ */
 export async function seedClimateData(filePath, datafile, metadata){
   let data = {};
   const raw = await fs.readFile(path.join(filePath, datafile), 'latin1');
@@ -47,7 +68,7 @@ export async function seedClimateData(filePath, datafile, metadata){
     const elementGroup = parts[3];
     const normalsElement = parts[4];
 
-    // Next 13 entries are Jan-Dec + Year
+    /* Next 13 entries are Jan-Dec + Year */
     const valueSlice = parts.slice(5, 5 + MONTHS.length);
     const values = {};
 

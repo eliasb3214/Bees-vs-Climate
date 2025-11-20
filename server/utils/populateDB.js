@@ -14,7 +14,7 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
 
   (async () => {
     try {
-      // await connection
+      /* await connection */
       await db.connect(process.env.DB_NAME);
 
       const beeResults = await parseCSV(beeFilePath);
