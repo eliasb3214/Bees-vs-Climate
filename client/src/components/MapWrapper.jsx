@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import ClotlyMap from './Map.jsx';
-import { getMap, toPlotlyChoropleth } from '../utils.js';
+import { getLimits, getMap } from '../utils.js';
 
 export default function MapWrapper({ setChoices }) {
   const [allData, setData] = useState([]);
@@ -17,16 +17,13 @@ export default function MapWrapper({ setChoices }) {
       try {
         setLoading(true);
         setErr(null);
-        const data = await getMap(year);
+        const data = await getMap();
         setData(data);
-        
 
-        const allZ = Object.values(data)
-          .flatMap(rows => toPlotlyChoropleth(rows || []).z)
-          .filter(Number.isFinite);
+        const range = await getLimits();
 
-        setMin(Math.min(...allZ));
-        setMax(Math.max(...allZ));
+        setMin(range.min);
+        setMax(range.max);
       } catch (e) {
         setErr(e.message || 'Load failed');
       } finally {
