@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { getBeeSummary, getAverages } from '../utils.js';
 import Plot from './Plot';
-=======
-import { useEffect, useState, useRef } from 'react';
-import Plot from 'react-plotly.js';
-import { getBeeSummary, processClimateData } from '../utils.js';
->>>>>>> 22a0467 (implement IntersectionObserver)
 
 export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
@@ -19,21 +13,18 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
 
   useEffect(() => {
     if (!containerRef.current) return;
-    //this observer detects when the component approaches viewport
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        //set visible when near 250 px
         if (entry.isIntersecting) {
           setIsVisible(true);
-          //stop observing when is visible
           observer.unobserve(entry.target);
         }
       },
-      //will load 250 px before, at 25% visible
       { root: null, rootMargin: '250px 0px', threshold: 0.25 }
     );
-    //attaches observer to the chart
+
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, []);
