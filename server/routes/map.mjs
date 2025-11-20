@@ -75,7 +75,17 @@ map.get('/', async (req, res) => {
       } 
     });
 
-    const map = await utils.load(bees, climates);
+    // If fetching all years, group by year
+    if (!year) {
+      const grouped = map.reduce((acc, row) => {
+        if (!acc[row.year]) acc[row.year] = [];
+        acc[row.year].push(row);
+        return acc;
+      }, {});
+      return res.json(grouped);
+    }
+
+    const map = await load(bees, climates);
     return res.json(map);
   } catch(err) {
     res.status(500).json( { message: 'Failed to compute map', error: err.message});
