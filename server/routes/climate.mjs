@@ -6,7 +6,7 @@
  */
 
 import { db } from '../db/db.js';
-import { processClimateData } from './utils.js';
+import { processClimateData } from './utils.mjs';
 import express from 'express';
 
 export const climate = express.Router();

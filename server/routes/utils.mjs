@@ -32,7 +32,7 @@ export function averageByProvince(climateByProv) {
   );
 }
 
-export async function load(bees = [], climates = []) {
+async function loadMerge(bees = [], climates = []) {
   const avgByProv = await processClimateData(climates);
   const merged = bees.
     filter(bee => PROVINCES.includes(bee.province) && bee.colonyCount > 0).
@@ -49,6 +49,12 @@ export async function load(bees = [], climates = []) {
     });
   return merged;
 }
+
+export const utils = {
+  load: async function load(bees = [], climates = []) {
+    return loadMerge(bees, climates);
+  }
+};
 
 export async function processClimateData(climates = []) {
   const climateByProv = new Map();

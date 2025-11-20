@@ -1,6 +1,6 @@
 import express from 'express';
 import { db } from '../db/db.js';
-import { load } from './utils.js';
+import { utils } from './utils.mjs';
 export const map = express.Router();
 
 
@@ -75,7 +75,7 @@ map.get('/', async (req, res) => {
       } 
     });
 
-    const map = await load(bees, climates);
+    const map = await utils.load(bees, climates);
     return res.json(map);
   } catch(err) {
     res.status(500).json( { message: 'Failed to compute map', error: err.message});
