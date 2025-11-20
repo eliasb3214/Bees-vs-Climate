@@ -46,22 +46,24 @@ map.get('/', async (req, res) => {
 
     await db.setCollection('bees');
     const beeFilter = {};
-    if (year < 1924 || year > 2024) {
-      return res.status(400).json({ 
-        error: 'Year must be between 1924 and 2024' 
-      });
-    }
-    if (!Number.isInteger(parseInt(year)) && !(year === undefined)) {
-      return res.status(400).json({ 
-        error: 'Year must be an integer' 
-      });
-    }
     if (year) {
+      if (year < 1924 || year > 2024) {
+        return res.status(400).json({ 
+          error: 'Year must be between 1924 and 2024' 
+        });
+      }
+      if (!Number.isInteger(parseInt(year)) && !(year === undefined)) {
+        return res.status(400).json({ 
+          error: 'Year must be an integer' 
+        });
+      }
       beeFilter.year = parseInt(year);
     }
+
     if (province) {
       beeFilter.province = province;
     }
+
     const bees = await db.find(
       beeFilter, 
       { projection: { 
@@ -75,6 +77,8 @@ map.get('/', async (req, res) => {
       } 
     });
 
+    const map = await load(bees, climates);
+
     // If fetching all years, group by year
     if (!year) {
       const grouped = map.reduce((acc, row) => {
@@ -83,9 +87,8 @@ map.get('/', async (req, res) => {
         return acc;
       }, {});
       return res.json(grouped);
-    }
+    } 
 
-    const map = await load(bees, climates);
     return res.json(map);
   } catch(err) {
     res.status(500).json( { message: 'Failed to compute map', error: err.message});

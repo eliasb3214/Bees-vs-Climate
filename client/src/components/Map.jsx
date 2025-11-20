@@ -3,7 +3,7 @@ import canadaGeo from '../assets/canada_provinces.geo.json';
 import { toPlotlyChoropleth } from '../utils.js';
 import { useMemo } from 'react';
 
-export default function Map({ rows = [], setChoices}) {
+export default function Map({ rows = [], setChoices, min, max}) {
   const { locations, z, customdata, hovertemplate } = useMemo(
     () => toPlotlyChoropleth(rows),
     [rows]
@@ -24,8 +24,8 @@ export default function Map({ rows = [], setChoices}) {
     marker: { line: { width: 0.7, color: 'orange' } },
     showscale: true,
     colorbar: { title: 'kg per colony' },
-    zmin: hasData ? Math.min(...nums) : undefined,
-    zmax: hasData ? Math.max(...nums) : undefined
+    zmin: min,
+    zmax: max
   };
 
   const layout = {
