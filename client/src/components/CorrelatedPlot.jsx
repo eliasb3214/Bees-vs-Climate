@@ -6,6 +6,8 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
   const [xVar, setXVar] = useState('avgTemp');
   const [yVar, setYVar] = useState('avgYield');
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState(null);
 
   const containerRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -31,14 +33,18 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   useEffect(() => {
     async function fetchData() {
       try {
+        setLoading(true);
+        setErr(null);
         const merged = await getBeeClimateCorrelation(from, to);
         setData(merged);
-      } catch (err) {
-        console.error('Failed to load bee-climate correlation:', err);
+      } catch (e) {
+        setErr(e.message || 'Failed to load data');
+      } finally {
+        setLoading(false);
       }
     }
 
-    if(isVisible) fetchData();
+    if (isVisible) fetchData();
   }, [from, to, isVisible]);
 
   const xLabels = {
@@ -56,9 +62,11 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const yLabel = yLabels[yVar];
 
   return (
-    <div className="w-full flex flex-col items-center p-4 space-y-6"
+    <div
+      className="w-full flex flex-col items-center p-4 space-y-6"
       style={{ minHeight: '500px', width: '100%' }}
-      ref={containerRef}>
+      ref={containerRef}
+    >
       <h2 className="text-xl font-semibold">
         Bee-Climate Correlations ({from}-{to})
       </h2>
@@ -89,7 +97,11 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
           </select>
         </div>
       </div>
-      {isVisible && (
+
+      {err && <p style={{ color: 'red' }}>{err}</p>}
+      {loading && <p style={{ textAlign: 'center', fontWeight: 'bold' }}>Loading…</p>}
+
+      {isVisible && !loading && !err && (
         <Plot
           data={[
             {
@@ -97,7 +109,7 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
               y: data.map(d => d[yVar]),
               text: data.map(d => d.province),
               mode: 'markers+text',
-              marker:{color: 'LightGreen'},
+              marker: { color: 'LightGreen' },
               type: 'scatter',
               textposition: 'top center',
               hovertemplate:
