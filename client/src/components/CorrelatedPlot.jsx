@@ -104,7 +104,10 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
           </select>
         </div>
       </div>
-      {isVisible && 
+
+      {err && <p style={{ color: 'red' }}>{err}</p>}
+      {loading && <p style={{ textAlign: 'center', fontWeight: 'bold' }}>Loading…</p>}
+      {isVisible && !loading && !err &&
         <Plot
           data={[
             {
