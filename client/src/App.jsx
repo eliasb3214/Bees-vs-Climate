@@ -53,7 +53,7 @@ export default function App() {
               </li>
               <li>
                 <strong>Canada Provinces GeoJSON:</strong> 
-                <a href="https://gist.github.com/M1r1k/d5731bf39e1dfda5b53b4e4c560d968d#file-canada_provinces-geo-json" target="_blank" rel="noopener noreferrer">
+                <a href="https://gist.github.com/M1r1k/d5731bf39e1dfda5b53b4e4c560d968d#file-canada_provinces-geo-json" target="_blank">
                   GitHub Gist
                 </a>
               </li>
@@ -67,6 +67,18 @@ export default function App() {
               <li>React (frontend framework)</li>
               <li>Vite (development environment)</li>
               <li>Node.js + Express (server)</li>
+            </ul>
+          </div>
+          <div className="footer-subsection">
+            <h4>Images</h4>
+            <ul>
+              <li>
+                <strong>European honey bee</strong> (<i>Apis mellifera</i>).  
+                Photo by <a href="https://en.wikipedia.org/wiki/User:Severnjc" target="_blank">John Severns (Severnjc)</a>.  
+                Source: <a href="https://commons.wikimedia.org/wiki/File%3AEuropean_honey_bee_extracts_nectar.jpg" target="_blank">
+                Wikimedia Commons</a>.  
+                This image is in the <strong>public domain</strong>.
+              </li>
             </ul>
           </div>
           <div className="footer-subsection">
