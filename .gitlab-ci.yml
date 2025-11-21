@@ -1,6 +1,5 @@
 # use a specific version that matches your dev/prod environment
-image: node:24-bookworm-slim
-
+image: node:22-bookworm-slim
 # if any of the conditions below is satisfied, the pipeline runs  
 workflow:
   rules:

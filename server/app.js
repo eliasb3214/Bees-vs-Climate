@@ -25,7 +25,6 @@ const __dirname = path.dirname(__filename);
 const app = express();
 app.use(compression());
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-app.use(express.json());
 app.use(express.static(path.join(__dirname, '../client/dist')));
 app.use('/api/bees', bees);
 app.use('/api/climate', climate);
