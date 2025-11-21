@@ -154,12 +154,12 @@ describe('Bees route validation tests', () => {
   });
 
   it('should return zeros when no valid rows exist', async () => {
-  sinon.stub(db, 'find').resolves([]);
+    sinon.stub(db, 'find').resolves([]);
 
-  const res = await request(app).get('/yield-range');
+    const res = await request(app).get('/yield-range');
 
-  expect(res.status).to.equal(200);
-  expect(res.body).to.deep.equal({ min: 0, max: 0 });
+    expect(res.status).to.equal(200);
+    expect(res.body).to.deep.equal({ min: 0, max: 0 });
   });
 
 });

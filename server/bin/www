@@ -3,13 +3,14 @@ import app from '../app.js';
 import process from 'node:process';
 import { db } from '../db/db.js';
 const PORT = process.env.PORT || 3000;
+let server = null;
 
 async function start() {
   try {
     await db.connect(process.env.DB_NAME || 'testDatabase');
     console.log('DB connected');
 
-    app.listen(PORT, () => {
+    server = app.listen(PORT, () => {
       console.log(`Server listening on port ${PORT}`);
     });
   } catch (err) {
@@ -17,5 +18,19 @@ async function start() {
     process.exit(1);
   }
 }
+
+function handleExit(signal) {
+  console.log(`${signal} received, exiting`);
+  if (server) {
+    server.close(() => {
+      db.close().finally(() => process.exit(0));
+    });
+  } else {
+    db.close().finally(() => process.exit(0));
+  }
+}
+
+process.on('SIGINT', () => handleExit('SIGINT'));
+process.on('SIGTERM', () => handleExit('SIGTERM'));
 
 start();

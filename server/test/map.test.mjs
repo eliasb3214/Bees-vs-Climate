@@ -132,9 +132,9 @@ describe('GET /api/map/all route', () => {
       { province: 'Quebec', Temperature: 8, Precipitation: 130 }
     ];
 
-    findStub
-      .onFirstCall().resolves(beesRows)
-      .onSecondCall().resolves(climateRows);
+    findStub.
+      onFirstCall().resolves(beesRows).
+      onSecondCall().resolves(climateRows);
 
     const merged = [
       {
