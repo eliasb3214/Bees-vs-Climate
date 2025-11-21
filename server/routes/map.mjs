@@ -1,6 +1,6 @@
 import express from 'express';
 import { db } from '../db/db.js';
-import { load } from './utils.js';
+import { utils } from './utils.mjs';
 import { getCacheKey, getFromCache, setCache, setCacheHeaders } from './cache.js';
 export const map = express.Router();
 
@@ -44,7 +44,7 @@ map.get('/all', async (req, res) => {
       projection: { _id: 0, province: 1, Temperature: 1, Precipitation: 1 } 
     });
 
-    const mapData = await load(bees, climates);
+    const mapData = await utils.load(bees, climates);
 
     const grouped = mapData.reduce((acc, row) => {
       if (!acc[row.year]) acc[row.year] = [];
@@ -142,7 +142,7 @@ map.get('/', async (req, res) => {
       } 
     });
 
-    const map = await load(bees, climates);
+    const map = await utils.load(bees, climates);
 
     setCache(cacheKey, map);
     setCacheHeaders(res);
