@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import ClotlyMap from './Map.jsx';
-import { getLimits, getMap } from '../utils.js';
+import { getLimits, getMapAll } from '../utils.js';
 
 export default function MapWrapper({ setChoices }) {
   // store all years' data without re-rendering  const [year, setYear] = useState(2020);
@@ -18,7 +18,7 @@ export default function MapWrapper({ setChoices }) {
       try {
         setLoading(true);
         setErr(null);
-        const initialData = await getMap();
+        const initialData = await getMapAll();
         allData.current = initialData;
 
         const range = await getLimits();

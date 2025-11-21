@@ -46,6 +46,16 @@ export async function getMap(year, province) {
   return response.json();
 }
 
+export async function getMapAll() {
+  const url = '/api/map/all';
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('Failed to fetch map data');
+  }
+  return response.json();
+}
+
+
 export async function getLimits() {
   const url = '/api/bees/yield-range';
   const response = await fetch(url);
