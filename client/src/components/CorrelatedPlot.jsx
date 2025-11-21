@@ -1,10 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
-import { getBeeSummary, getAverages } from '../utils.js';
+import { getBeeClimateCorrelation } from '../utils.js';
 import Plot from './Plot';
 
 export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   const [data, setData] = useState([]);
-
   const [xVar, setXVar] = useState('avgTemp');
   const [yVar, setYVar] = useState('avgYield');
 
@@ -32,47 +31,10 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
   useEffect(() => {
     async function fetchData() {
       try {
-        // fetch both datasets
-        const [beeSummary, avgClimateByProv] = await Promise.all([
-          getBeeSummary(from, to),
-          getAverages()
-        ]);
-
-        const merged = [];
-        const missingClimate = [];
-
-        beeSummary.forEach(bee => {
-          const climate = avgClimateByProv.get(bee.province);
-
-          if (!climate) {
-            missingClimate.push(bee.province);
-          }
-
-          merged.push({
-            province: bee.province,
-            totalHoney: bee.totalHoneyProduction,
-            avgColonies: bee.avgColonies,
-            avgYield: bee.avgYieldPerColony,
-            avgTemp: climate?.avgTemp ?? null,
-            avgPrecip: climate?.avgPrecip ?? null
-          });
-        });
-
-        if (missingClimate.length) {
-          console.error('Missing climate data for provinces:', missingClimate);
-        }
-
-        // filter only fully numeric rows for plotting
-        setData(
-          merged.filter(
-            d =>
-              Number.isFinite(d.avgTemp) &&
-              Number.isFinite(d.avgPrecip) &&
-              Number.isFinite(d.totalHoney)
-          )
-        );
+        const merged = await getBeeClimateCorrelation(from, to);
+        setData(merged);
       } catch (err) {
-        console.error('Failed to load bee-climate summary:', err);
+        console.error('Failed to load bee-climate correlation:', err);
       }
     }
 
@@ -146,7 +108,7 @@ export default function CorrelationSummary({ from = 1991, to = 2020 }) {
             title: `${yLabel} vs ${xLabel}`,
             xaxis: { title: xLabel },
             yaxis: { title: yLabel },
-            hovermode: 'closest',
+            hovermode: 'closest'
           }}
           style={{ width: '100%' }}
           config={{ responsive: true }}

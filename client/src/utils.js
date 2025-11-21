@@ -100,3 +100,9 @@ export async function getBeeSummary(from, to) {
   return res.json();
 }
 
+export async function getBeeClimateCorrelation(from, to) {
+  const url = `/api/map/bee-climate?from=${from}&to=${to}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch bee-climate correlation data');
+  return res.json();
+}

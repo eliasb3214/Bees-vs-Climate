@@ -1,6 +1,6 @@
 import express from 'express';
 import { db } from '../db/db.js';
-import { utils } from './utils.mjs';
+import { utils, processClimateData } from './utils.mjs';
 import { getCacheKey, getFromCache, setCache, setCacheHeaders } from './cache.js';
 export const map = express.Router();
 
@@ -149,5 +149,94 @@ map.get('/', async (req, res) => {
     return res.json(map);
   } catch(err) {
     res.status(500).json( { message: 'Failed to compute map', error: err.message});
+  }
+});
+
+map.get('/bee-climate', async (req, res) => {
+  try {
+    const { from, to } = req.query;
+    const fromYear = parseInt(from);
+    const toYear = parseInt(to);
+
+    const cacheKey = getCacheKey('map:bee-climate', { from: fromYear, to: toYear });
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
+    // Fetch bee data
+    db.setCollection('bees');
+    const beeRows = await db.find({});
+
+    const filteredBees = beeRows.filter(
+      r =>
+        Number.isFinite(r.year) &&
+        r.year >= fromYear &&
+        r.year <= toYear &&
+        r.province !== 'Canada'
+    );
+
+    // Group bees by province
+    const grouped = {};
+    filteredBees.forEach(r => {
+      const prov = r.province;
+      if (!grouped[prov]) {
+        grouped[prov] = { totalHoney: 0, totalColonies: 0, yields: [], count: 0 };
+      }
+      grouped[prov].totalHoney += r.production;
+      grouped[prov].totalColonies += r.colonyCount;
+      if (r.colonyCount > 0) {
+        grouped[prov].yields.push(r.production / r.colonyCount);
+      }
+      grouped[prov].count += 1;
+    });
+
+    const beeSummary = Object.entries(grouped).map(([province, data]) => {
+      const avgColonies = data.totalColonies / data.count;
+      const avgYield = data.yields.length
+        ? data.yields.reduce((a, b) => a + b, 0) / data.yields.length
+        : 0;
+      return {
+        province,
+        totalHoney: Math.round(data.totalHoney * 100) / 100,
+        avgColonies: Math.round(avgColonies * 100) / 100,
+        avgYield: Math.round(avgYield * 100) / 100
+      };
+    });
+
+    // Fetch climate data
+    db.setCollection('climateData');
+    const climates = await db.find({});
+    const climateByProv = await processClimateData(climates);
+
+    // Merge bee and climate data
+    const merged = beeSummary.
+      map(bee => {
+        const climate = climateByProv.get(bee.province);
+        return {
+          province: bee.province,
+          totalHoney: bee.totalHoney,
+          avgColonies: bee.avgColonies,
+          avgYield: bee.avgYield,
+          avgTemp: climate?.avgTemp ?? null,
+          avgPrecip: climate?.avgPrecip ?? null
+        };
+      }).
+      filter(
+        d =>
+          Number.isFinite(d.avgTemp) &&
+          Number.isFinite(d.avgPrecip) &&
+          Number.isFinite(d.totalHoney)
+      );
+
+    setCache(cacheKey, merged);
+    setCacheHeaders(res);
+    res.json(merged);
+  } catch (err) {
+    res.status(500).json({
+      error: 'Failed to compute bee-climate correlation data',
+      details: err.message
+    });
   }
 });
