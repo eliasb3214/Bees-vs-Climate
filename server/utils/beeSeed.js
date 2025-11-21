@@ -6,7 +6,7 @@ import process from 'node:process';
 /**
  * Parses a Statistics Canada CSV of honey production and colonies.
  * @param {string} filePath full path to the CSV file
- * @returns {Promise<Array<{province:string,year:number,production:number,colonyCount:number|null}>>}
+ * @returns {Promise<Array>} Array of {province, year, production, colonyCount}
  */
 export async function parseCSV(filePath) {
   const data = await readFile(filePath, 'utf-8');

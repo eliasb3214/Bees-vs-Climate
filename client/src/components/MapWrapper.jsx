@@ -53,8 +53,9 @@ export default function MapWrapper({ setChoices }) {
         <br />
       </label>
       {err && <p style={{ color: 'red' }}>{err}</p>}
-      <div>
-        {<ClotlyMap rows={allData.current[year]} setChoices={setChoices} min={min} max={max}/>}
+      <div className="mapWrapper">
+        {loading && <p style={{ textAlign: 'center', fontWeight: 'bold'}}>Loading…</p>}
+        <ClotlyMap rows={allData.current[year]} setChoices={setChoices} min={min} max={max}/>
       </div>
       <input
         type="range"
