@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import compression from 'compression';
+import { clearCache } from './routes/cache.js';
 
 const swaggerSpec = swaggerJsdoc({
   definition: {
@@ -29,6 +30,10 @@ app.use(express.static(path.join(__dirname, '../client/dist')));
 app.use('/api/bees', bees);
 app.use('/api/climate', climate);
 app.use('/api/map', map);
+app.delete('/api/cache', (req, res) => {
+  clearCache();
+  res.json({ message: 'All caches cleared' });
+});
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Page not found' });

@@ -7,6 +7,7 @@
 
 import { db } from '../db/db.js';
 import express from 'express';
+import { setCacheHeaders, setCache, getCacheKey, getFromCache } from './cache.js';
 
 export const bees = express.Router();
 
@@ -102,6 +103,14 @@ bees.get('/', async (req, res) => {
       }
       filter.province = province;
     }
+
+    const cacheKey = getCacheKey('bees:list', { year, province, metric });
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const projection = { _id: 0 };
     if (metric) {
       projection[metric] = 1;
@@ -110,6 +119,8 @@ bees.get('/', async (req, res) => {
     }
     const data = await db.find(filter, { projection });
     const sanitized = data.map(({ _id, ...rest }) => rest);  // eslint-disable-line no-unused-vars
+    setCache(cacheKey, sanitized);
+    setCacheHeaders(res);
     res.json(sanitized);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch bees data', details: err.message });
@@ -182,6 +193,13 @@ bees.get('/summary', async (req, res) => {
     const fromYear = parseInt(from);
     const toYear = parseInt(to);
 
+    const cacheKey = getCacheKey('bees:summary', { from: fromYear, to: toYear });
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     // fetch all rows
     const rows = await db.find({});
 
@@ -222,6 +240,8 @@ bees.get('/summary', async (req, res) => {
       };
     });
 
+    setCache(cacheKey, results);
+    setCacheHeaders(res);
     res.json(results);
   } catch (err) {
     res.status(500).json({ error: 'Failed to compute bee metrics', details: err.message });
@@ -248,9 +268,19 @@ bees.get('/summary', async (req, res) => {
  */
 bees.get('/metrics', async (req, res) => {
   try {
+    const cacheKey = getCacheKey('bees:metrics');
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const sample = await db.findOne({}, { projection: { _id: 0, province: 0, year: 0 } });
     if (!sample) return res.json([]);
     const metrics = Object.keys(sample);
+
+    setCache(cacheKey, metrics);
+    setCacheHeaders(res);
     res.json(metrics);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch metrics', details: err.message });
@@ -277,8 +307,17 @@ bees.get('/metrics', async (req, res) => {
  */
 bees.get('/locations', async (req, res) => {
   try {
+    const cacheKey = getCacheKey('bees:locations');
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const allDocs = await db.find({}, { projection: { _id: 0, province: 1 } });
     const provinces = [...new Set(allDocs.map(d => d.province))];
+    setCache(cacheKey, provinces);
+    setCacheHeaders(res);
     res.json(provinces);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch unique province list', details: err.message });
@@ -310,6 +349,13 @@ bees.get('/locations', async (req, res) => {
  */
 bees.get('/yield-range', async (req, res) => {
   try {
+    const cacheKey = getCacheKey('bees:yield-range');
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const allYears = await db.find(
       {}, 
       { projection: { 
@@ -328,6 +374,8 @@ bees.get('/yield-range', async (req, res) => {
     const min = Math.min(...yields);
     const max = Math.max(...yields);
     
+    setCache(cacheKey, { min, max });
+    setCacheHeaders(res);
     return res.json({ min, max });
   } catch(err) {
     res.status(500).json({ 

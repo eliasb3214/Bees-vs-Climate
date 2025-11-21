@@ -1,34 +1,8 @@
 import express from 'express';
 import { db } from '../db/db.js';
-import { utils } from './utils.mjs';
+import { load } from './utils.js';
+import { getCacheKey, getFromCache, setCache, setCacheHeaders } from './cache.js';
 export const map = express.Router();
-
-// Server-side cache
-const cache = new Map();
-const CACHE_TTL = 31536000;
-
-function getCacheKey(type, params = {}) {
-  return `${type}:${JSON.stringify(params)}`;
-}
-
-function getFromCache(key) {
-  const cached = cache.get(key);
-  if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
-    return cached.data;
-  }
-  cache.delete(key);
-  return null;
-}
-
-function setCache(key, data) {
-  cache.set(key, { data, timestamp: Date.now() });
-}
-
-// Cache control middleware
-function setCacheHeaders(res, maxAge = 31536000) {
-  res.set('Cache-Control', `public, max-age=${maxAge}`);
-  res.set('ETag', `"${Date.now()}"`);
-}
 
 /**
  * @swagger
@@ -150,7 +124,7 @@ map.get('/', async (req, res) => {
     const cached = getFromCache(cacheKey);
     
     if (cached) {
-      setCacheHeaders(res, 300);
+      setCacheHeaders(res);
       return res.json(cached);
     }
 
@@ -171,6 +145,8 @@ map.get('/', async (req, res) => {
 
     const map = await load(bees, climates);
 
+    setCache(cacheKey, map);
+    setCacheHeaders(res);
     return res.json(map);
   } catch(err) {
     res.status(500).json( { message: 'Failed to compute map', error: err.message});

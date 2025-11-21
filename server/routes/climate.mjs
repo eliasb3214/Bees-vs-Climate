@@ -8,6 +8,7 @@
 import { db } from '../db/db.js';
 import { processClimateData } from './utils.mjs';
 import express from 'express';
+import { getCacheKey, getFromCache, setCache, setCacheHeaders } from './cache.js';
 
 export const climate = express.Router();
 
@@ -44,12 +45,6 @@ climate.use(async (req, res, next) => {
  *     responses:
  *       200:
  *         description: Successfully returned climate data
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 type: object
  *       400:
  *         description: Invalid query parameter or metric name
  *       500:
@@ -62,13 +57,21 @@ climate.get('/', async (req, res) => {
     if (invalid.length > 0) {
       return res.status(400).json({ error: 'Invalid query parameter(s)' });
     }
+
+    const { province, location, metric } = req.query;
+
+    // Check cache
+    const cacheKey = getCacheKey('climate:list', { province, location, metric });
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const filter = {};
-    if (req.query.province) {
-      filter.province = req.query.province;
-    }
-    if (req.query.location) {
-      filter.location = req.query.location;
-    }
+    if (province) filter.province = province;
+    if (location) filter.location = location;
+
     const projection = { _id: 0 };
     if (req.query.metric) {
       const metrics = req.query.metric.split(',').map(x => x.trim());
@@ -87,6 +90,9 @@ climate.get('/', async (req, res) => {
       projection.latitude = 1;
     }
     const results = await db.find(filter, { projection });
+
+    setCache(cacheKey, results);
+    setCacheHeaders(res);
     res.json(results);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch climate data', details: err.message });
@@ -113,6 +119,13 @@ climate.get('/', async (req, res) => {
  */
 climate.get('/metrics', async (req, res) => {
   try {
+    const cacheKey = getCacheKey('climate:metrics');
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const exclusionProjection = {
       _id: 0,
       location: 0,
@@ -125,6 +138,9 @@ climate.get('/metrics', async (req, res) => {
       return res.json([]);
     }
     const topMetricKeys = Object.keys(sample);
+
+    setCache(cacheKey, topMetricKeys);
+    setCacheHeaders(res);
     res.json(topMetricKeys);
   } catch (err) {
     res.status(500).json({ 
@@ -150,18 +166,20 @@ climate.get('/metrics', async (req, res) => {
  *     responses:
  *       200:
  *         description: List of available sub-metrics under the given group
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 type: string
  *       500:
  *         description: Server error
  */
 climate.get('/metrics/:topMetric', async (req, res) => {
   try {
     const topMetric = req.params.topMetric;
+    
+    const cacheKey = getCacheKey('climate:submetrics', { topMetric });
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+    
     const projection = {
       _id: 0,
       [topMetric]: 1
@@ -172,6 +190,9 @@ climate.get('/metrics/:topMetric', async (req, res) => {
     }
     const subMetricObject = sample[topMetric];
     const subMetricKeys = Object.keys(subMetricObject);
+
+    setCache(cacheKey, subMetricKeys);
+    setCacheHeaders(res);
     res.json(subMetricKeys);
   } catch (err) {
     res.status(500).json({ 
@@ -190,17 +211,18 @@ climate.get('/metrics/:topMetric', async (req, res) => {
  *     responses:
  *       200:
  *         description: List of locations
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 type: string
  *       500:
  *         description: Server error
  */
 climate.get('/locations', async (req, res) => {
   try {
+    const cacheKey = getCacheKey('climate:locations');
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const docs = await db.collection.aggregate([
       { $group: { _id: '$location' } },
       { $project: { _id: 0, location: '$_id' } }
@@ -208,6 +230,8 @@ climate.get('/locations', async (req, res) => {
 
     const locations = docs.map(d => d.location).filter(Boolean);
 
+    setCache(cacheKey, locations);
+    setCacheHeaders(res);
     return res.json(locations);
   } catch (err) {
     res.status(500).json({
@@ -216,7 +240,6 @@ climate.get('/locations', async (req, res) => {
     });
   }
 });
-
 
 /**
  * @swagger
@@ -227,22 +250,27 @@ climate.get('/locations', async (req, res) => {
  *     responses:
  *       200:
  *         description: List of averages
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 type: double
  *       500:
  *         description: Server error
  */
 climate.get('/averages', async (req, res) => {
   try {
+    const cacheKey = getCacheKey('climate:averages');
+    const cached = getFromCache(cacheKey);
+    if (cached) {
+      setCacheHeaders(res);
+      return res.json(cached);
+    }
+
     const climates = await db.find({});
     const processed = await processClimateData(climates);
-    return res.json([...processed]);
-  } catch(err) {
-    res.status(500).json( {
+    const results = [...processed];
+
+    setCache(cacheKey, results);
+    setCacheHeaders(res);
+    return res.json(results);
+  } catch (err) {
+    res.status(500).json({
       error: 'Failed to fetch averages',
       details: err.message
     });
