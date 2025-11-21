@@ -284,3 +284,55 @@ bees.get('/locations', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch unique province list', details: err.message });
   }
 });
+
+/**
+ * @swagger
+ * /api/bees/yield-range:
+ *   get:
+ *     summary: Get minimum and maximum yield (production/colony count) across all data
+ *     tags: [Bees]
+ *     responses:
+ *       200:
+ *         description: Successfully returned yield range
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 min:
+ *                   type: number
+ *                   description: Minimum yield value
+ *                 max:
+ *                   type: number
+ *                   description: Maximum yield value
+ *       500:
+ *         description: Server error
+ */
+bees.get('/yield-range', async (req, res) => {
+  try {
+    const allYears = await db.find(
+      {}, 
+      { projection: { 
+        _id: 0, province: 1, year: 1, production: 1, colonyCount: 1 
+      } });
+    
+    // Calculate yield for each row and find min/max
+    const yields = allYears.
+      map(row => row.production / row.colonyCount).
+      filter(Number.isFinite);
+    
+    if (yields.length === 0) {
+      return res.json({ min: 0, max: 0 });
+    }
+    
+    const min = Math.min(...yields);
+    const max = Math.max(...yields);
+    
+    return res.json({ min, max });
+  } catch(err) {
+    res.status(500).json({ 
+      message: 'Failed to compute yield range', 
+      error: err.message 
+    });
+  }
+});
