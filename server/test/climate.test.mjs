@@ -6,6 +6,7 @@ import { describe, afterEach, it, beforeEach } from 'mocha';
 
 import { climate } from '../routes/climate.mjs';
 import { db } from '../db/db.js';
+import { clearCache } from '../routes/cache.js';
 
 const app = express();
 app.use('/', climate);
@@ -13,6 +14,7 @@ app.use('/', climate);
 describe('GET /climate', () => {
   afterEach(() => sinon.restore());
   beforeEach(() => {
+    clearCache();
     sinon.stub(db, 'setCollection').resolves(); 
   });
 
@@ -57,6 +59,7 @@ describe('GET /climate', () => {
 describe('GET /climate/metrics/:topMetric', () => {
   afterEach(() => sinon.restore());
   beforeEach(() => {
+    clearCache();
     sinon.stub(db, 'setCollection').resolves(); 
   });
 
@@ -81,6 +84,7 @@ describe('GET /climate/metrics/:topMetric', () => {
 describe('GET /climate/locations', () => {
   afterEach(() => sinon.restore());
   beforeEach(() => {
+    clearCache();
     sinon.stub(db, 'setCollection').resolves(); 
   });
 

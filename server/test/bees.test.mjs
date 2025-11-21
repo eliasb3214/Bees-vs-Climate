@@ -3,7 +3,7 @@ import request from 'supertest';
 import sinon from 'sinon';
 import express from 'express';
 import { describe, afterEach, it, beforeEach } from 'mocha';
-
+import { clearCache } from '../routes/cache.js';
 import { bees } from '../routes/bees.mjs';
 import { db } from '../db/db.js';
 
@@ -13,6 +13,7 @@ app.use('/', bees);
 describe('Bees route validation tests', () => {
   afterEach(() => sinon.restore());
   beforeEach(() => {
+    clearCache();
     sinon.stub(db, 'setCollection').resolves(); 
   });
 

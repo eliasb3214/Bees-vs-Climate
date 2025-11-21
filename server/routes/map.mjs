@@ -26,7 +26,7 @@ export const map = express.Router();
  */
 map.get('/all', async (req, res) => {
   try {
-    const cacheKey = getCacheKey('all');
+    const cacheKey = getCacheKey('map:all');
     const cached = getFromCache(cacheKey);
     
     if (cached) {
@@ -119,8 +119,7 @@ map.get('/', async (req, res) => {
       beeFilter.province = province;
     }
 
-    // Check server cache
-    const cacheKey = getCacheKey('filtered', { year: year, province });
+    const cacheKey = getCacheKey('map:filtered', { year: year, province });
     const cached = getFromCache(cacheKey);
     
     if (cached) {

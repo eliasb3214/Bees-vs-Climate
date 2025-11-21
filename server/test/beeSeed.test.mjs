@@ -5,12 +5,14 @@ import * as path from 'node:path';
 import os from 'node:os';
 import { parseCSV } from '../utils/beeSeed.js';
 import { describe, afterEach, it, beforeEach } from 'mocha';
+import { clearCache } from '../routes/cache.js';
 chai.use(chaiAsPromised);
 const expect = chai.expect;
 let tmpDir = '';
 describe('parseCSV using temp files', () => {
 
   beforeEach(async () => {
+    clearCache();
     tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'bees-'));
   });
   afterEach(async () => {
