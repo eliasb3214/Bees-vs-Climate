@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import ClotlyMap from './Map.jsx';
 import { getLimits, getMap } from '../utils.js';
 
 export default function MapWrapper({ setChoices }) {
-  const [allData, setData] = useState([]);
+  // store all years' data without re-rendering  const [year, setYear] = useState(2020);
+  const allData = useRef({});
   const [year, setYear] = useState(2020);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(null);
@@ -17,13 +18,18 @@ export default function MapWrapper({ setChoices }) {
       try {
         setLoading(true);
         setErr(null);
-        const data = await getMap();
-        setData(data);
+        const initialData = await getMap();
+        allData.current = initialData;
 
         const range = await getLimits();
-
         setMin(range.min);
         setMax(range.max);
+
+        // getMap()
+        //   .then((fullData) => {
+        //     allData.current = fullData;
+        //   })
+        //   .catch((e) => console.error('Background fetch failed:', e));
       } catch (e) {
         setErr(e.message || 'Load failed');
       } finally {
@@ -42,7 +48,7 @@ export default function MapWrapper({ setChoices }) {
       </label>
       {err && <p style={{ color: 'red' }}>{err}</p>}
       <div>
-        {<ClotlyMap rows={allData[year]} setChoices={setChoices} min={min} max={max}/>}
+        {<ClotlyMap rows={allData.current[year]} setChoices={setChoices} min={min} max={max}/>}
       </div>
       <input
         type="range"
