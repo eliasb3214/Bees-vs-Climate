@@ -19,6 +19,28 @@ export default function App() {
         watch colony numbers change over time, 
         and discover how climate patterns may be reshaping ecosystems one hive at a time.
       </p>
+      <div className="intro-hero">
+        <figure style={{ flex: 1, textAlign: 'center' }}>
+          <img
+            src="/images/bee-climate-hero.webp"
+            alt="European honey bee"
+            width="600" 
+            height="474"
+            style={{ borderRadius: '12px' }}
+          />
+          <figcaption>
+            European honey bee (Apis mellifera), used in agriculture across Canada.
+          </figcaption>
+        </figure>
+        <div style={{ flex: 1 }}>
+          <h3 style = {{ textAlign: 'center' }}>How to explore</h3>
+          <ul style={{ listStylePosition: 'inside', padding: 0, textAlign: 'center' }}>
+            <li>Scroll down to the map</li>
+            <li>Hover to see yield and climate details</li>
+            <li>Click a province to load trend charts below</li>
+          </ul>
+        </div>
+      </div>
       <MapAndTrend/>
       <p>
         In other words, increases in the <strong>number of colonies </strong> 
