@@ -8,6 +8,7 @@ import { map } from '../routes/map.mjs';
 import express from 'express';
 import { db } from '../db/db.js';
 import { utils } from '../routes/utils.mjs';
+import { clearCache } from '../routes/cache.js';
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
@@ -22,7 +23,6 @@ describe('GET /api/map route', () => {
   beforeEach(() => {
     app = express();
     app.use('/api/map', map);
-
     setCollectionStub = sinon.stub(db, 'setCollection').resolves();
     findStub = sinon.stub(db, 'find');
     loadStub = sinon.stub(utils, 'load');
@@ -105,4 +105,78 @@ describe('GET /api/map route', () => {
     expect(res.body.message).to.equal('Failed to compute map');
   });
 
+});
+
+describe('GET /api/map/all route', () => {
+  beforeEach(() => {
+    app = express();
+    app.use('/api/map', map);
+    clearCache();
+    setCollectionStub = sinon.stub(db, 'setCollection').resolves();
+    findStub = sinon.stub(db, 'find');
+    loadStub = sinon.stub(utils, 'load');
+  });
+
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('returns all map data grouped by year', async () => {
+    const beesRows = [
+      { province: 'Ontario', year: 2020, production: 5000, colonyCount: 2000 },
+      { province: 'Quebec', year: 2021, production: 4000, colonyCount: 1500 }
+    ];
+
+    const climateRows = [
+      { province: 'Ontario', Temperature: 10, Precipitation: 150 },
+      { province: 'Quebec', Temperature: 8, Precipitation: 130 }
+    ];
+
+    findStub
+      .onFirstCall().resolves(beesRows)
+      .onSecondCall().resolves(climateRows);
+
+    const merged = [
+      {
+        province: 'Ontario',
+        year: 2020,
+        production: 5000,
+        colonyCount: 2000,
+        Temperature: 10,
+        Precipitation: 150
+      },
+      {
+        province: 'Quebec',
+        year: 2021,
+        production: 4000,
+        colonyCount: 1500,
+        Temperature: 8,
+        Precipitation: 130
+      }
+    ];
+
+    loadStub.resolves(merged);
+
+    const res = await supertest(app).
+      get('/api/map/all').
+      expect(200);
+
+    expect(setCollectionStub.calledTwice).to.equal(true);
+    expect(findStub.calledTwice).to.equal(true);
+    expect(loadStub.calledOnceWith(beesRows, climateRows)).to.equal(true);
+    expect(res.body).to.deep.equal({
+      2020: [merged[0]],
+      2021: [merged[1]]
+    });
+  });
+
+  it('returns 500 when an exception occurs on /api/map/all', async () => {
+    setCollectionStub.rejects(new Error('boom'));
+
+    const res = await supertest(app).
+      get('/api/map/all').
+      expect(500);
+
+    expect(res.body.message).to.equal('Failed to compute map');
+  });
 });

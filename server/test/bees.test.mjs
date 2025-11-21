@@ -137,4 +137,29 @@ describe('Bees route validation tests', () => {
     findStub.restore();
   });
 
+  it('should return min and max yield across all rows', async () => {
+    const rows = [
+      { province: 'Quebec', year: 2000, production: 100, colonyCount: 10 },
+      { province: 'Ontario', year: 2001, production: 50, colonyCount: 5 },
+      { province: 'Alberta', year: 2002, production: 30, colonyCount: 6 }
+    ];
+
+    const findStub = sinon.stub(db, 'find').resolves(rows);
+
+    const res = await request(app).get('/yield-range');
+
+    expect(res.status).to.equal(200);
+    expect(findStub.calledOnce).to.be.true;
+    expect(res.body).to.deep.equal({ min: 5, max: 10 });
+  });
+
+  it('should return zeros when no valid rows exist', async () => {
+  sinon.stub(db, 'find').resolves([]);
+
+  const res = await request(app).get('/yield-range');
+
+  expect(res.status).to.equal(200);
+  expect(res.body).to.deep.equal({ min: 0, max: 0 });
+  });
+
 });
