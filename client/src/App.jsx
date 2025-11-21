@@ -98,7 +98,7 @@ export default function App() {
                 <strong>European honey bee</strong> (<i>Apis mellifera</i>).  
                 Photo by <a href="https://en.wikipedia.org/wiki/User:Severnjc" target="_blank">John Severns (Severnjc)</a>.  
                 Source: <a href="https://commons.wikimedia.org/wiki/File%3AEuropean_honey_bee_extracts_nectar.jpg" target="_blank">
-                Wikimedia Commons</a>.  
+                  Wikimedia Commons</a>.  
                 This image is in the <strong>public domain</strong>.
               </li>
             </ul>
