@@ -7,7 +7,8 @@ Uses open datasets from:
 - [Table 32-10-0353-01  Production and value of honey – Statistics Canada](https://doi.org/10.25318/3210035301-eng)
 - [Climate Normals (1991–2020) – Environment and Climate Change Canada](https://climate.weather.gc.ca/climate_normals/index_e.html)
 
-![](images/image.png)
+![](https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias/-/raw/staging/images/front.png?ref_type=heads)
+![](https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamO-23-DavidDmytroElias/520-project-daviddmytroelias/-/raw/staging/images/map.png?ref_type=heads)
 ![](images/mobiletrendgraph.png)
 ![](images/correlations.png)
 
