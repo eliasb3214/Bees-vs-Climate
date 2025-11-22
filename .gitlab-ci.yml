@@ -77,14 +77,19 @@ test-server:
 
 build-app-archive:
   stage: release
+  variables:
+    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
+  rules:
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - cd server && npm ci --omit=dev && cd ..
+    - cd client && npm ci --omit=dev && cd ..
   script:
     - mkdir -p release
     - cp -r server client README.md package.json release/
-    - tar -czf bee-climate-$CI_COMMIT_TAG.tar.gz -C release .
+    - tar -czf $RELEASE_FILE -C release .
   artifacts:
-    name: "bee-climate-$CI_COMMIT_TAG"
+    name: "$RELEASE_FILE"
     paths:
-    - bee-climate-$CI_COMMIT_TAG.tar.gz
+      - $RELEASE_FILE
     expire_in: 1 month
-  only:
-    - tags
