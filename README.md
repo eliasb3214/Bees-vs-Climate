@@ -21,7 +21,7 @@ Uses open datasets from:
 - Attribution must be provided for all data sources and libraries used.
 
 ## Setup
-For this project to work you need to make a .env in the server directory and the repo root with:
+For this project to work you need to make a .env in the server directory with:
 ATLAS_URI variable with mongodb atlas connection string
 DB_NAME variable with the name of your database in your cluster
 (The collection names are hardcoded)
@@ -29,16 +29,12 @@ Run node server/utils/populateDB.js to seed the DB.
 In the server directory, run npm install. Do the same in the client directory.
 Go back to client and run npm run build
 Then go back to root and run npm start
-You can do api requests from your browser to the routes:
-- /api/bees
--       (optional) province="Province Name"
--       (optional) year=2000
-- /api/climate-summary
--       (optional) province="Province Name"
--       (optional) metric="Metric 1, Metric 2, etc."
-There is also the swagger documentation that can be found in:
+There the swagger documentation for all API routes that can be found in:
 - /docs
 The app will be available in localhost:3000
+
+## Deployment
+App deployed at: https://five20-project-daviddmytroelias.onrender.com/
 
 ## Attributions
 

@@ -14,6 +14,7 @@ stages:
   - lint
   - build
   - test
+  - release
   - deploy
 
 # default section is like putting a copy of these lines in every job  
@@ -73,3 +74,17 @@ test-server:
   script:
     - cd server && touch .env
     - npm run test
+
+build-app-archive:
+  stage: release
+  script:
+    - mkdir -p release
+    - cp -r server client README.md package.json release/
+    - tar -czf bee-climate-$CI_COMMIT_TAG.tar.gz -C release .
+  artifacts:
+    name: "bee-climate-$CI_COMMIT_TAG"
+    paths:
+    - bee-climate-$CI_COMMIT_TAG.tar.gz
+    expire_in: 1 month
+  only:
+    - tags
