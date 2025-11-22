@@ -105,8 +105,6 @@ We use a REST API that serves aggregated **bee** and **climate** data for visual
 **GET `/api/map/all`**
 **Description:** Get map data for all years grouped by year.
 
----
-
 **GET `/api/map`**
 **Description:** Get map data filtered by year and province.  
 **Query Parameters:**
