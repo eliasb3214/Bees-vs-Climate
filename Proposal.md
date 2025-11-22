@@ -6,17 +6,17 @@ Datasets:
 
 * [Climate Normals (1991–2020) – Environment and Climate Change Canada](https://dd.weather.gc.ca/today/climate/observations/normals/csv/1991-2020/)
   *Summary:*
-  This dataset contains 30-year “climate normal” summaries (1991–2210) for weather stations across Canada. Each CSV represents a station and includes monthly and annual averages for dozens of climate variables — including daily temperatures, precipitation, snowfall, degree days, and frequency of extreme events.
+  This dataset contains 30-year “climate normal” summaries (1991–2020) for weather stations across Canada. Every station includes monthly and annual averages for dozens of climate variables — including daily temperatures, precipitation, snowfall, degree days, and frequency of extreme events.
 
   Example variables:
 
-  * *Daily Average Temperature (°C)* by month and year
+  * *Monthly and annual 30-year average temperatures
   * *Rainfall (mm)* and *Snowfall (cm)* totals
-  * *Days with Maximum Temperature > 30°C*
+  * *Average annual number of days with maximum temperature > 30°C*
   * *Degree Days Above 10°C* (indicator of heat accumulation for biological activity)
   * *Days with Precipitation ≥ 5 mm*
 
-  These data will be aggregated from station level to province-level climate summaries (mean annual temperature, total precipitation, degree days) for easier comparison with bee colony yield data.
+  These data will be aggregated from station level to province-level climate summaries (mean annual temperature, total precipitation, degree days) for easier comparison with bee colony yield data. These are normals so they will show a larger context in the by year visualizations.
 
 * [Table 32-10-0353-01  Production and value of honey – Statistics Canada](https://doi.org/10.25318/3210035301-eng)
   *Summary:*
@@ -24,70 +24,94 @@ Datasets:
   Example row:
 
   ```
-  REF_DATE | GEO | DGUID | Estimates | UOM_ID | SCALAR_FACTOR | SCALAR_ID | VECTOR | COORDINATE | VALUE | STATUS | SYMBOL | TERMINNNATED | DECIMALS
+  REF_DATE | GEO | DGUID | Estimates | UOM_ID | SCALAR_FACTOR | SCALAR_ID | VECTOR | COORDINATE | VALUE | STATUS | SYMBOL | TERMINATED | DECIMALS
   1924 | Quebec | 2016A000224 | Beekeepers | Number | 223 | units | 0 | v47853 | 5.1 | 7400 | | | | 0
   ```
 
-  We will mainly look at the rowswith data on average yield/colony per province and year.
+  We will mainly look at rows of honey production and colony count, and compute average yield/colony using them. This data will be aggregated by totals or averages per year to correlate one to one with the climate normals along the same timeframe (1991-2020).
 
 ---
 
-## API
+## API Documentation
 
-We will create a small REST API that serves aggregated bee and climate data for visualization.
+We use a REST API that serves aggregated **bee** and **climate** data for visualization.
 
-Endpoints:
+---
 
-1. GET `/api/bee`
+### Bees Endpoints
 
-   * Description: Returns average bee yield per colony, province and year.
-   * Query Parameters:
+**GET `/api/bees`**
+**Description:** Get bee data filtered by year, province, or metric.  
+**Query Parameters:**
+- `year` *(optional)* – Filter by year  
+- `province` *(optional)* – Filter by province name  
+- `metric` *(optional)* – Filter by specific metric  
 
-     * `year` *(optional)* – Filter by year (e.g. `?year=2021`)
-     * `province` *(optional)* – Filter by province name
-   * Response:
 
-     ```json
-     {
-       "year": 2020,
-       "province": "Nova Scotia",
-       "yield": 64
-     }
-     ```
 
-2. GET `/api/climate-summary`
+**GET `/api/bees/summary`**
+**Description:** Get bee production summary by province.
 
-   * Description: Returns aggregated provincial-level climate normals.
-   * Query Parameters:
 
-     * `province` *(optional)*
-     * `metric` *(optional)* – e.g. `mean_temp`, `precip_mm`, `degree_days_above_10`
-   * Response:
 
-     ```json
-     {
-       "province": "Nova Scotia",
-       "mean_temp": 6.1,
-       "precip_mm": 1250.3,
-       "degree_days_above_10": 708
-     }
-     ```
+**GET `/api/bees/metrics`**
+**Description:** Get list of available metric fields.
 
-3. GET `/api/combined-trends`
 
-   * Description: Returns bee yield/colony and corresponding climate metrics in one record for easier visualization of correlations.
-   * Response:
 
-     ```json
-     {
-       "province": "Nova Scotia",
-       "year": 2020,
-       "yield": 64,
-       "mean_temp": 6.1,
-       "precip_mm": 1250.3,
-       "degree_days_above_10": 708
-     }
-     ```
+**GET `/api/bees/locations`**
+**Description:** Get a list of available provinces.
+
+
+
+**GET `/api/bees/yield-range`**
+**Description:** Get minimum and maximum yield (production/colony count) across all data.
+
+
+
+###  Climate Endpoints
+
+**GET `/api/climate`**
+**Description:** Get climate data filtered by province, metric, or location.  
+**Query Parameters:**
+- `province` *(optional)*  
+- `metric` *(optional)*  
+- `location` *(optional)*  
+
+
+
+**GET `/api/climate/metrics`**
+**Description:** Get list of available top-level metric groups.
+
+
+
+**GET `/api/climate/metrics/{topMetric}`**
+**Description:** Get a list of sub-metrics under a given top-level metric.
+
+
+
+**GET `/api/climate/locations`**
+**Description:** Get list of unique climate station locations.
+
+
+
+**GET `/api/climate/averages`**
+**Description:** Get averages for temperature and precipitation per province.
+
+
+
+### Map Endpoints
+
+**GET `/api/map/all`**
+**Description:** Get map data for all years grouped by year.
+
+---
+
+**GET `/api/map`**
+**Description:** Get map data filtered by year and province.  
+**Query Parameters:**
+- `year` *(optional)*  
+- `province` *(optional)*  
 
 ---
 
@@ -103,8 +127,8 @@ Endpoints:
 
      * Province name
      * Yield/Colony
-     * Average temperature
-     * Average precipitation
+     * Average temperature (normals of the 30 year timeframe specific to that province)
+     * Average precipitation (IDEM)
 
    * Click on a province to be redirected to the trend graph of that specific province.
 
@@ -112,7 +136,7 @@ Endpoints:
    
    * Dropdown to select province.
    * Displays bee yield/colony over time for the selected province.
-   * Optional overlay line for mean temperature or precipitation to highlight relationships.
+   * Dropdown to see mean temperature or precipitation for specific province to highlight relationships.
 
 3. Climate vs Bee Correlation Plot (Secondary View)
 
@@ -128,15 +152,16 @@ We want to help users visualize how climate patterns (temperature, rainfall, gro
 
 ### Above the Fold
 
-* Title and project subtitle: *“Bee Climate Hindsight: Tracking Pollinators in a Warming Canada.”*
-* Interactive Canada map with year slider.
-* Hover tooltip showing bee honey yield and climate summary.
+* Title and project subtitle: *"Bees vs Climate"*
+* Text explaining how to use the site accompanied by a nice bee image.
 
 ### Below the Fold
 
+* Interactive Canada map with year slider.
+* Hover tooltip showing bee honey yield and climate summary.
 * Time-series graph (bee yield/colony + climate variable).
 * Correlation scatter plot.
-* Text block summarizing insights and citing data sources.
+* Attribution of data sources.
 
 ---
 
@@ -146,9 +171,11 @@ Users can:
 
 * Move the year slider to see bee yield/colony changes over time.
 * Hover on provinces for detailed information.
-* Click on a province to see it's trend graph.
+* Click on a province to see its trend graph.
 * Select a province from the trend graph.
-* Select climate variable (temperature or precipitation) for overlay comparisons.
+* Select climate metrics for the trend graph
+* Select a bee related metric for the correlation plot
+* Select a climate metric for the correlation plot
 
 ---
 
@@ -160,14 +187,12 @@ Core Features (Must-have):
 * Year slider  
 * Tooltips showing honey yield + climate summary.
 * API endpoints serving aggregated bee and climate data.
+* Time-series
+* Correlation chart
 
-Stretch Features (Nice-to-have):
+Stretch Goals:
 
-* Time-series and correlation charts.
-* Animation controls.
-* Data download/export option.
-* Climate variable selector (temperature vs precipitation vs degree days).
-* Max and Min temperature on api endpoint and visualizations
+* Relation between chloropleth map and time series: Click on a province -> open it's time series
 
 ---
 
@@ -175,19 +200,17 @@ Stretch Features (Nice-to-have):
 
 Visualization Libraries:
 
-* Leaflet.js – for the interactive map (simple integration with GeoJSON province data).
-* Plotly.js – for responsive trend and scatter plots.
+* Plotly.js – for responsive trend and scatter plots. Also contains a chloropleth map plot.
 
 Why these choices:
 
-* *Leaflet* is lightweight and perfect for interactive geographic visualization. And we already have assignemnt two as an example of it
 * *Plotly* simplifies time-series and scatter plotting with minimal setup.
 
 Alternatives considered:
 
+* *Leaflet* - we already knew we wanted plotly, and it covered all our needs, so to avoid making the bundle size larger we cut leaflet
 * *Chart.js* – easier for static charts, but less adaptable for multi-view interactivity.
 * *Highcharts* – not fully open-source for public projects.
-* *Chloromaps* - less interactiviy options.
 * *D3* - too hands on. Allows for best control but requires too much work.
 
-Final choice: *Leaflet + Plotly* provides strong visualization capabilities, modularity, and open-source compatibility.
+Final choice: *Plotly* provides strong visualization capabilities, modularity, and open-source compatibility.
